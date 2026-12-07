@@ -1,0 +1,48 @@
+name: Signal alerts (Over 4 / Under 5)
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"      # every 5 minutes (GitHub's minimum)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send a test notification only"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signal-alerts
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install ws
+        run: npm install --no-save --no-package-lock ws
+
+      # remembers which signals were already announced, so you are not pinged twice for the same one
+      - name: Restore state
+        uses: actions/cache@v4
+        with:
+          path: state.json
+          key: signals-${{ github.run_id }}
+          restore-keys: signals-
+
+      - name: Check markets and notify
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          THRESHOLD: "54"                       # change this number to change the alert level
+          SITE_URL: ${{ vars.SITE_URL }}        # optional
+          TEST: ${{ inputs.test && '1' || '0' }}
+        run: node scripts/check-signals.mjs
