@@ -596,7 +596,7 @@ html[data-theme="light"] #xmlView .xcv{background-color:#f3f5f8;background-image
     <div><label>Stop loss ($, bots)</label><input type="number" id="sl" value="20" min="0"></div>
   </div>
   <div class="row r2"><button class="bl" onclick="saveBot()">Save bot file</button><button class="bl" onclick="$('botFile').click()">Load bot file</button></div>
-  <input type="file" id="botFile" accept=".json" class="hid" onchange="loadBot(this)">
+  <input type="file" id="botFile" accept=".json,.xml,text/xml,application/xml,application/json" class="hid" onchange="loadBot(this)">
 </section>
 
 
@@ -1315,7 +1315,8 @@ function dl(n,t,m){const a=document.createElement("a");a.href=URL.createObjectUR
 function saveBot(){const o={};SV.forEach(k=>o[k]=$(k).value);dl("trading-hub-bot.json",JSON.stringify(o,null,1),"application/json");log("💾 Bot file saved")}
 function loadBot(i){
   const f=i.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{const o=JSON.parse(r.result);SV.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});subTicks();log("📂 Bot file loaded")}catch(e){alert("That file is not a valid bot file.")}};
+  r.onload=()=>{if(/\.xml$/i.test(f.name)||/^\s*</.test(r.result)){tab("builder");xmlLoad(r.result,f.name.replace(/\.xml$/i,""));return}   /* XML bots go to the Bot Builder */
+    try{const o=JSON.parse(r.result);SV.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});subTicks();log("📂 Bot file loaded")}catch(e){alert("That file is not a valid bot file. Use a bot XML file (from Deriv Bot) or a .json file saved with Save bot file.")}};
   r.readAsText(f);i.value="";
 }
 document.addEventListener("click",e=>{
