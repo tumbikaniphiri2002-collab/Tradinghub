@@ -817,9 +817,11 @@ const isDemo = () => lid.startsWith("VRTC");
 function log(m){const d=document.createElement("div");d.textContent="["+new Date().toLocaleTimeString()+"] "+m;$("log").prepend(d);$("lastLog").textContent=m;const lm=$("loginMsg");lm.textContent=m;lm.classList.remove("hid")}
 const TABS=[["dash","Dashboard"],["gate","Demo Gate"],["builder","Bot Builder"],["bulk","Bulk Trader"],["analysis","Analysis Tool"],["manual","Manual Trader"],["free","Free Bots"],["premium","Premium Bots"],["quick","Quick Bot"],["auto","Auto Trader"],["signal","Signal AI"],["risk","Risk Calc"],["chart","Charts"],["journal","Journal"]];
 const TRADE=["builder","bulk","manual","free","premium","quick","auto","signal"];
-const ACTS=[["CALL","Rise"],["PUT","Fall"],["DIGITEVEN","Even"],["DIGITODD","Odd"],["DIGITOVER:3","Over 3"],["DIGITUNDER:6","Under 6"]];
+const ACTS=[["CALL","Rise"],["PUT","Fall"],["DIGITEVEN","Even"],["DIGITODD","Odd"]];
+for(let d=0;d<=8;d++)ACTS.push(["DIGITOVER:"+d,"Over "+d]);
+for(let d=1;d<=9;d++)ACTS.push(["DIGITUNDER:"+d,"Under "+d]);
+for(let d=0;d<=9;d++){ACTS.push(["DIGITMATCH:"+d,"Matches "+d]);ACTS.push(["DIGITDIFF:"+d,"Differs "+d]);}
 ["qType","aAct"].forEach(id=>ACTS.forEach(a=>$(id).add(new Option(a[1],a[0]))));
-$("aAct").add(new Option("Over 4","DIGITOVER:4"));
 $("nav").innerHTML=TABS.map(t=>'<button id="n-'+t[0]+'" onclick="tab(\''+t[0]+'\')">'+t[1]+'</button>').join("");
 function tab(n){
   document.querySelectorAll(".pg").forEach(e=>e.classList.add("hid"));
