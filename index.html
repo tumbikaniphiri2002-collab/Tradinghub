@@ -818,7 +818,22 @@ function log(m){const d=document.createElement("div");d.textContent="["+new Date
 const TABS=[["dash","Dashboard"],["gate","Demo Gate"],["builder","Bot Builder"],["bulk","Bulk Trader"],["analysis","Analysis Tool"],["manual","Manual Trader"],["free","Free Bots"],["premium","Premium Bots"],["quick","Quick Bot"],["auto","Auto Trader"],["signal","Signal AI"],["risk","Risk Calc"],["chart","Charts"],["journal","Journal"]];
 const TRADE=["builder","bulk","manual","free","premium","quick","auto","signal"];
 const ACTS=[["CALL","Rise"],["PUT","Fall"],["DIGITEVEN","Even"],["DIGITODD","Odd"],["DIGITOVER:3","Over 3"],["DIGITUNDER:6","Under 6"]];
-["qType","aAct"].forEach(id=>ACTS.forEach(a=>$(id).add(new Option(a[1],a[0]))));
+ACTS.forEach(a=>$("qType").add(new Option(a[1],a[0])));
+const AUTO_ACT_GROUPS=[
+  {label:"Rise / Fall",items:[["CALL","Rise"],["PUT","Fall"]]},
+  {label:"Even / Odd",items:[["DIGITEVEN","Even"],["DIGITODD","Odd"]]},
+  {label:"Over",items:Array.from({length:9},(_,d)=>["DIGITOVER:"+d,"Over "+d])},
+  {label:"Under",items:Array.from({length:9},(_,i)=>{const d=i+1;return["DIGITUNDER:"+d,"Under "+d]})},
+  {label:"Matches",items:Array.from({length:10},(_,d)=>["DIGITMATCH:"+d,"Matches "+d])},
+  {label:"Differs",items:Array.from({length:10},(_,d)=>["DIGITDIFF:"+d,"Differs "+d])}
+];
+const autoAct=$("aAct");
+AUTO_ACT_GROUPS.forEach(group=>{
+  const optgroup=document.createElement("optgroup");optgroup.label=group.label;
+  group.items.forEach(a=>optgroup.add(new Option(a[1],a[0])));
+  autoAct.add(optgroup);
+});
+autoAct.value="DIGITOVER:3";
 $("nav").innerHTML=TABS.map(t=>'<button id="n-'+t[0]+'" onclick="tab(\''+t[0]+'\')">'+t[1]+'</button>').join("");
 function tab(n){
   document.querySelectorAll(".pg").forEach(e=>e.classList.add("hid"));
