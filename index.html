@@ -738,8 +738,13 @@ html[data-theme="light"] #xmlView .xcv{background-color:#f3f5f8;background-image
 <div class="row r2"><div><label>If the last N</label><input type="number" id="aN" value="3" min="1" max="10"></div>
 <div><label>are all</label><select id="aCond"><option value="even">Even digits</option><option value="odd">Odd digits</option><option value="low">Digits 0-3</option><option value="high">Digits 6-9</option><option value="up">Rising ticks</option><option value="dn">Falling ticks</option></select></div></div>
 <label>Then trade</label><select id="aAct"></select>
+<div class="row r2"><div><label>Martingale</label><select id="aMg"><option value="0">Off</option><option value="1">On</option></select></div>
+<div><label>Multiplier</label><input type="number" id="aMul" value="2" min="1.1" step="0.1"></div></div>
+<div class="row r2"><div><label>Max levels (including base stake)</label><input type="number" id="aLevels" value="3" min="1" max="10" step="1"></div>
+<div><label>Maximum stake ($)</label><input type="number" id="aCap" value="10" min="0.35" step="0.01"></div></div>
+<p class="sub warn">Martingale is off by default. After a loss, the stake increases by the multiplier; a win resets it to your base stake. The bot stops after a loss at the final level or if the next stake would exceed the cap.</p>
 <button class="up" data-w="bot" data-t="Starting…" onclick="startAuto()">Start Auto Trading</button>
-<p class="sub">Example: if the last 5 digits are all even, trade Even. Uses your stake, trades per burst, take profit and stop loss.</p></section>
+<p class="sub">Example: if the last 5 digits are all even, trade Even. Uses your base stake, take profit and stop loss.</p></section>
 
 <section id="p-signal" class="card pg hid"><h2>Signal AI</h2>
 <button class="go" data-w="sig" data-t="Analysing…" onclick="sigAnalyse()">Analyse markets (1,000 ticks each)</button>
@@ -1095,7 +1100,7 @@ function startBot(id){
 function stopBot(why){if(bot)log("🛑 Bot stopped: "+why);const sb=bot;bot=null;showBot();if(sb&&sb.sum)botSummary(sb,why);else if(why&&why!=="Stopped by you")alert("Bot stopped: "+why)}
 function showBot(){
   $("botStatus").classList.toggle("hid",!bot);$("bdState").textContent=bot?bot.name+" is running":"Bot is not running";
-  if(bot){$("botName").textContent=bot.name+" is running";$("botWait").textContent="Watching "+MK[(bot.cfg&&bot.cfg.market)||$("market").value]+" for its pattern…"}
+  if(bot){$("botName").textContent=bot.name+" is running";$("botWait").textContent=bot.levels?"Watching "+MK[(bot.cfg&&bot.cfg.market)||$("market").value]+" · martingale level "+bot.level+"/"+bot.levels+" · next stake $"+bot.stake.toFixed(2):"Watching "+MK[(bot.cfg&&bot.cfg.market)||$("market").value]+" for its pattern…"}
 }
 
 /* ---------- smart differs scanner ---------- */
@@ -1142,10 +1147,32 @@ function launch(b,name,x){
 }
 function parseAct(v){const a=v.split(":");return a[1]?{type:a[0],barrier:a[1]}:{type:a[0]}}
 function startQuick(){launch({t:"always",spec:parseAct($("qType").value)},"Quick Bot",{n:1,mg:$("qMg").value==="1",rec:$("qRec").value==="1",mul:+$("qMul").value||2,cap:+$("qCap").value||10,stake:+$("stake").value})}
-function startAuto(){const n=Math.max(1,Math.min(10,+$("aN").value||3));launch({t:"rule",n,cond:$("aCond").value,spec:parseAct($("aAct").value)},"Auto Trader rule",{n:1})}
+function startAuto(){
+  const n=Math.max(1,Math.min(10,+$("aN").value||3)),base=+$("stake").value,mg=$("aMg").value==="1";
+  const config={n:1,stake:base,mg};
+  if(mg){
+    const mul=+$("aMul").value,levels=+$("aLevels").value,cap=+$("aCap").value;
+    if(!(Number.isFinite(mul)&&mul>1)){alert("Martingale multiplier must be greater than 1.");return}
+    if(!(Number.isInteger(levels)&&levels>=1&&levels<=10)){alert("Martingale levels must be between 1 and 10.");return}
+    if(!(Number.isFinite(cap)&&cap>=base)){alert("Maximum stake must be at least your base stake.");return}
+    Object.assign(config,{mul,levels,cap,level:1});
+  }
+  launch({t:"rule",n,cond:$("aCond").value,spec:parseAct($("aAct").value)},"Auto Trader rule",config)
+}
 function mgUpdate(p,c){
   if(!bot||!(bot.mg||bot.rec))return;
   const base=(bot.cfg&&bot.cfg.stake)||+$("stake").value;
+  if(bot.levels){
+    if(p>0){bot.level=1;bot.stake=base;log("Martingale reset to level 1 at base stake $"+base.toFixed(2))}
+    else if(bot.level>=bot.levels)stopBot("Martingale final level "+bot.level+" lost")
+    else{
+      const next=+(base*Math.pow(bot.mul,bot.level)).toFixed(2);
+      if(next>bot.cap)stopBot("Next martingale stake $"+next.toFixed(2)+" exceeds the $"+bot.cap.toFixed(2)+" cap")
+      else{bot.level++;bot.stake=next;log("Martingale advanced to level "+bot.level+"/"+bot.levels+" at $"+next.toFixed(2))}
+    }
+    if(bot&&bot.levels)$("botWait").textContent="Watching "+MK[(bot.cfg&&bot.cfg.market)||$("market").value]+" · martingale level "+bot.level+"/"+bot.levels+" · next stake $"+bot.stake.toFixed(2);
+    return
+  }
   if(bot.rec){
     if(c&&c.payout&&c.buy_price)bot.ratio=c.payout/c.buy_price;
     bot.loss=p>0?0:(bot.loss||0)-p;
