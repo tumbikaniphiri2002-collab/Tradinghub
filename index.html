@@ -736,8 +736,10 @@ html[data-theme="light"] #xmlView .xcv{background-color:#f3f5f8;background-image
 
 <section id="p-auto" class="card pg hid"><h2>Auto Trader rule</h2>
 <div class="row r2"><div><label>If the last N</label><input type="number" id="aN" value="3" min="1" max="10"></div>
-<div><label>are all</label><select id="aCond"><option value="even">Even digits</option><option value="odd">Odd digits</option><option value="low">Digits 0-3</option><option value="high">Digits 6-9</option><option value="up">Rising ticks</option><option value="dn">Falling ticks</option></select></div></div>
-<label>Then trade</label><select id="aAct"></select>
+<div><label>are all</label><select id="aCond"><option value="even">Even digits</option><option value="odd">Odd digits</option><option value="low">Digits 0-3</option><option value="high">Digits 6-9</option><option value="up">Rising ticks</option><option value="dn">Falling ticks</option><optgroup label="Digit over / under"><option value="dgt">Digit above X (over)</option><option value="dge">Digit X or above</option><option value="dlt">Digit below X (under)</option><option value="dle">Digit X or below</option><option value="deq">Digit equals X</option><option value="dne">Digit is not X</option></optgroup></select></div></div>
+<div class="row r2"><div><label>Digit X (0-9) for digit conditions</label><input type="number" id="aV" value="4" min="0" max="9" step="1"></div>
+<div><label>Match rule</label><select id="aMode"><option value="all">All of the last N</option><option value="any">At least one of the last N</option><option value="last">Only the latest digit</option></select></div></div>
+<label>Then trade (Over 0-8, Under 1-9, Even, Odd, Rise, Fall)</label><select id="aAct"></select>
 <div class="row r2"><div><label>Martingale</label><select id="aMg"><option value="0">Off</option><option value="1">On</option></select></div>
 <div><label>Multiplier</label><input type="number" id="aMul" value="2" min="1.1" step="0.1"></div></div>
 <div class="row r2"><div><label>Max levels (including base stake)</label><input type="number" id="aLevels" value="3" min="1" max="10" step="1"></div>
@@ -819,6 +821,10 @@ const TABS=[["dash","Dashboard"],["gate","Demo Gate"],["builder","Bot Builder"],
 const TRADE=["builder","bulk","manual","free","premium","quick","auto","signal"];
 const ACTS=[["CALL","Rise"],["PUT","Fall"],["DIGITEVEN","Even"],["DIGITODD","Odd"],["DIGITOVER:3","Over 3"],["DIGITUNDER:6","Under 6"]];
 ["qType","aAct"].forEach(id=>ACTS.forEach(a=>$(id).add(new Option(a[1],a[0]))));
+(function(){const g1=document.createElement("optgroup");g1.label="Over (all barriers)";const g2=document.createElement("optgroup");g2.label="Under (all barriers)";
+for(let i=0;i<=8;i++)g1.appendChild(new Option("Over "+i,"DIGITOVER:"+i));for(let i=1;i<=9;i++)g2.appendChild(new Option("Under "+i,"DIGITUNDER:"+i));
+const sel=$("aAct");const have=[...sel.options].map(o=>o.value);
+[g1,g2].forEach(g=>{[...g.children].forEach(o=>{if(have.includes(o.value))o.remove()});sel.appendChild(g)})})();
 $("nav").innerHTML=TABS.map(t=>'<button id="n-'+t[0]+'" onclick="tab(\''+t[0]+'\')">'+t[1]+'</button>').join("");
 function tab(n){
   document.querySelectorAll(".pg").forEach(e=>e.classList.add("hid"));
@@ -1073,8 +1079,8 @@ function trig(b){
   if(b.t==="conf"){const D=digits.slice(-b.k);return D.length>=b.k&&D.every(b.f)?b.spec:null}
   if(b.t==="bd"){const d=digits[digits.length-1];if(d==null)return null;return(b.op==="eq"?d===b.v:b.op==="gt"?d>b.v:d<b.v)?b.spec:null}
   if(b.t==="rule"){const D=digits.slice(-b.n),P=prices.slice(-(b.n+1));if(D.length<b.n)return null;
-    const f={even:x=>x%2===0,odd:x=>x%2===1,low:x=>x<=3,high:x=>x>=6};let ok=false;
-    if(f[b.cond])ok=D.every(f[b.cond]);
+    const V=b.v,f={even:x=>x%2===0,odd:x=>x%2===1,low:x=>x<=3,high:x=>x>=6,dgt:x=>x>V,dge:x=>x>=V,dlt:x=>x<V,dle:x=>x<=V,deq:x=>x===V,dne:x=>x!==V};let ok=false;
+    if(f[b.cond]){const M=b.mode||"all";ok=M==="any"?D.some(f[b.cond]):M==="last"?f[b.cond](D[D.length-1]):D.every(f[b.cond])}
     else if(P.length>b.n)ok=P.every((x,i)=>!i||(b.cond==="up"?x>P[i-1]:x<P[i-1]));
     return ok?b.spec:null}
   const D=digits.slice(-b.n),P=prices.slice(-(b.n+1));
@@ -1157,7 +1163,7 @@ function startAuto(){
     if(!(Number.isFinite(cap)&&cap>=base)){alert("Maximum stake must be at least your base stake.");return}
     Object.assign(config,{mul,levels,cap,level:1});
   }
-  launch({t:"rule",n,cond:$("aCond").value,spec:parseAct($("aAct").value)},"Auto Trader rule",config)
+  launch({t:"rule",n,cond:$("aCond").value,v:Math.max(0,Math.min(9,Math.round(+$("aV").value)||0)),mode:$("aMode").value,spec:parseAct($("aAct").value)},"Auto Trader rule",config)
 }
 function mgUpdate(p,c){
   if(!bot||!(bot.mg||bot.rec))return;
@@ -1337,7 +1343,7 @@ function renderDigits(){
   $("eo").innerHTML=$("eo2").innerHTML=digits.slice(-20).map(d=>'<span class="'+(d%2?"o":"e")+'">'+(d%2?"O":"E")+'</span>').join("");
 }
 function rtab(n){["sum","tx","log"].forEach(k=>{$("r-"+k).classList.toggle("hid",k!==n&&!(k==="sum"&&n==="tx"));$("rt-"+k).classList.toggle("on",k===n)})}
-const SV=["market","stake","count","ticks","tp","sl","sample","speed","qType","qMg","qMul","qCap","qRec","aN","aCond","aAct","bdAct","bdWhen","bdN","bdV","bdMg","bdMul","bdCap","bdWins","bdMax"];
+const SV=["market","stake","count","ticks","tp","sl","sample","speed","qType","qMg","qMul","qCap","qRec","aN","aCond","aV","aMode","aAct","bdAct","bdWhen","bdN","bdV","bdMg","bdMul","bdCap","bdWins","bdMax"];
 function dl(n,t,m){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
 function saveBot(){const o={};SV.forEach(k=>o[k]=$(k).value);dl("trading-hub-bot.json",JSON.stringify(o,null,1),"application/json");log("💾 Bot file saved")}
 function loadBot(i){
