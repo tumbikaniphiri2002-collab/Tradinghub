@@ -488,6 +488,17 @@ html[data-theme="light"] .exp-t td{border-color:#e3eaf2}
 html[data-theme="light"] .verdict.good{background:#ecfdf3;border-color:#86d3a3;color:#15803d}
 html[data-theme="light"] .verdict.bad{background:#fff1f1;border-color:#e5a3a3;color:#b91c1c}
 html[data-theme="light"] .verdict.flat{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
+
+/* collapsible analysis panels */
+details.an-panel{border-top:1px solid var(--line);padding-top:0;margin-top:var(--sp-4)}
+.blk-sum{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:14px 0 12px;position:relative;padding-right:34px}
+.blk-sum::-webkit-details-marker{display:none}
+.blk-sum span{font-family:var(--font-head);font-size:.92rem;font-weight:700;color:var(--t);letter-spacing:-.01em}
+.blk-sum small{font-size:.72rem;color:var(--ink-dim);line-height:1.4}
+.blk-sum::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.2rem;font-weight:600;color:#9cc4ff;transition:transform .2s}
+details.an-panel[open] .blk-sum::after{transform:translateY(-50%) rotate(45deg)}
+details.an-panel[open] .blk-sum span{color:#9cc4ff}
+details.an-panel .an-panel-in{animation:accIn .2s ease}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -756,16 +767,18 @@ html[data-theme="light"] .verdict.flat{background:#f1f5f9;border-color:#cbd5e1;c
 <div class="row r3"><div><label>Market</label><select id="anMkt" onchange="anRun()"></select></div><div><label>Sample</label><select id="anN" onchange="anRun()"><option>100</option><option selected>500</option><option>1000</option><option>3000</option><option>5000</option></select></div><div><label>Strategy</label><select id="anStr" onchange="anRender()"><option value="eo">Even &amp; Odd</option><option value="ou">Over &amp; Under</option><option value="md">Matches &amp; Differs</option></select></div></div>
 <div class="row r2"><button class="bl" onclick="anRun()">Analyse</button><select id="anAuto" onchange="anAutoSet()"><option value="0">Auto refresh: off</option><option value="5000">Every 5 s</option><option value="15000">Every 15 s</option></select></div>
 <p class="sub">Latest tick <b id="anTick">---</b> · <span id="anInfo">Not analysed yet</span></p>
-<div id="anCirc"><div class="dig" id="anDigs"></div><div class="eo" id="anEO"></div></div><div class="an-panel">
-<h3 class="blk-h">Observed vs expected</h3>
+<div id="anCirc"><div class="dig" id="anDigs"></div><div class="eo" id="anEO"></div></div><details class="an-panel">
+<summary class="blk-sum"><span>Observed vs expected</span><small>Are the digits behaving like chance?</small></summary>
+<div class="an-panel-in">
 <p class="sub" style="margin-bottom:10px">On a fair synthetic index each digit should appear about 10% of the time. Green means more often than chance, red means less. Anything within a point or two of 10% is normal noise.</p>
 <div class="exp-wrap">
 <table class="exp-t"><thead><tr><th>Digit</th><th>Observed</th><th>Expected</th><th>Deviation</th></tr></thead><tbody id="anExpBody"></tbody></table>
 </div>
 <p class="sub" id="anExpNote" style="margin:10px 0 0">Run an analysis to compare.</p>
-</div>
-<div class="an-panel">
-<h3 class="blk-h">Backtest a rule</h3>
+</div></details>
+<details class="an-panel">
+<summary class="blk-sum"><span>Backtest a rule</span><small>Test a trigger on this sample</small></summary>
+<div class="an-panel-in">
 <p class="sub" style="margin-bottom:10px">Runs your trigger over the whole sample and reports what would have happened. It tests the pattern only. Results describe the past sample, not the future.</p>
 <div class="row r3">
   <div><label>N in a row</label><input id="btN" type="number" value="3" min="1" max="10"></div>
@@ -784,7 +797,7 @@ html[data-theme="light"] .verdict.flat{background:#f1f5f9;border-color:#cbd5e1;c
 </div>
 <button class="bl" onclick="btRun()">Run backtest</button>
 <div id="btOut"></div>
-</div>
+</div></details>
 <div id="anScan" class="hid"><div class="term" id="anOut">Press Analyse.</div><div id="dfPanel" class="ai hid"><b>Differs bot settings</b>
 <p class="sub" style="margin:4px 0 8px">The bot waits for the coldest digit to appear, then on the next digit trades Differs on it. It runs in the background.</p>
 <div class="row r3"><div><label>Stake</label><input id="dfStake" type="number" min="0.35" step="0.5" value="0.5"></div><div><label>Number of runs</label><input id="dfRuns" type="number" min="1" value="5"></div><div><label>Stop loss</label><input id="dfSl" type="number" min="1" value="5"></div></div>
