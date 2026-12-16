@@ -499,6 +499,43 @@ details.an-panel{border-top:1px solid var(--line);padding-top:0;margin-top:var(-
 details.an-panel[open] .blk-sum::after{transform:translateY(-50%) rotate(45deg)}
 details.an-panel[open] .blk-sum span{color:#9cc4ff}
 details.an-panel .an-panel-in{animation:accIn .2s ease}
+
+/* ================= Desktop wide layout ================= */
+@media(min-width:1100px){
+  body{max-width:1680px;padding:22px 32px 64px;font-size:.98rem}
+  h1{font-size:1.22rem}
+  header{margin-bottom:16px}
+  nav{gap:8px;margin-bottom:16px}
+  nav button{padding:10px 16px;font-size:.86rem}
+  .pg:not(#p-manual):not(#p-analysis),#setCard{max-width:100%;margin-left:0;margin-right:0}
+  #p-analysis{max-width:100%;margin-left:0;margin-right:0}
+  #resCard{max-width:100%}
+  .card{padding:22px 24px;margin-bottom:16px}
+  h2{margin-bottom:14px}
+  .stats{grid-template-columns:repeat(4,1fr);gap:12px}
+  .stats div{padding:14px 10px}
+  .stats b{font-size:1.18rem}
+  .risk-mini{max-width:640px}
+  .tiles{grid-template-columns:repeat(3,1fr);gap:12px}
+  .tiles button{min-height:88px;font-size:.92rem;padding:16px 10px}
+  .row{gap:12px}
+  input,select,button{padding:11px;font-size:.95rem}
+  .sub{font-size:.86rem}
+  #anCirc{display:grid;grid-template-columns:1fr;gap:8px}
+  .dig{gap:12px}
+  .eo span{width:26px;height:26px;font-size:.78rem}
+  .an-panel{margin-top:22px}
+  .bt-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+  .exp-t{font-size:.88rem}
+  #botStatus{max-width:100%}
+}
+@media(min-width:1600px){
+  body{max-width:100%;padding:26px 48px 72px}
+  .stats b{font-size:1.3rem}
+  .tiles button{min-height:96px;font-size:.96rem}
+  .dig{gap:16px}
+  .eo span{width:30px;height:30px;font-size:.82rem}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
