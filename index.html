@@ -381,7 +381,95 @@ html[data-theme="light"] .how div{background:#fff}
 #xmlView .xin::-webkit-outer-spin-button,#xmlView .xin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 #xmlView .xbad{outline:2px solid #ef4444;outline-offset:-1px}
 html[data-theme="light"] #xmlView .xcv{background-color:#f3f5f8;background-image:radial-gradient(#0f1a2822 1px,transparent 1px);border-color:#d8e0ea}
+
+/* ================= Design system v2: type, spacing, depth, motion ================= */
+:root{
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+  --accent:#3b82f6;--accent-2:#7c3aed;
+  --pos:#22c55e;--neg:#ef4444;--warn:#f2b134;
+  --ink:#e9eff6;--ink-dim:#95a3b5;--line:#26323f;
+  --radius:16px;--radius-sm:10px;
+  --shadow-1:0 1px 2px #0006,0 8px 24px -12px #0009;
+  --shadow-2:0 2px 4px #0007,0 18px 40px -18px #000c;
+  --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-head:"Sora","Inter",system-ui,sans-serif;
+}
+html{font-size:16px}
+*{font-family:var(--font-ui)}
+h1,h2,h3,.big,.stats b,.price strong{font-family:var(--font-head)}
+body{font-size:.94rem;letter-spacing:-.005em;text-rendering:optimizeLegibility}
+h1{font-size:1.05rem;letter-spacing:-.02em}
+h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);font-weight:700;margin-bottom:var(--sp-3)}
+h2.sec-h{display:flex;align-items:center;gap:10px;margin:var(--sp-4) 0 var(--sp-3)}
+h2.sec-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+label{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-dim)}
+.sub{font-size:.82rem;line-height:1.55;color:var(--ink-dim)}
+.card{padding:var(--sp-4);border-radius:var(--radius);box-shadow:var(--shadow-1);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#ffffff1f,transparent);pointer-events:none}
+.card:hover{transform:translateY(-1px);box-shadow:var(--shadow-2)}
+button{font-weight:600;letter-spacing:.01em;box-shadow:0 1px 0 #ffffff1a inset}
+input,select{font-size:.9rem}
+.stats{gap:var(--sp-2);margin-bottom:var(--sp-3)}
+.stats div{padding:10px 8px;border-radius:var(--radius-sm)}
+.stats b{display:block;font-size:1.02rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stats small{letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.tiles{gap:var(--sp-2)}
+.tiles button{min-height:74px;justify-content:center;font-weight:600;border-radius:var(--radius-sm);transition:transform .16s,border-color .16s,background .16s}
+.tiles button:hover{transform:translateY(-2px);border-color:#3b82f6aa}
+.tiles button small{text-transform:none;letter-spacing:0}
+.pg{animation:pgIn .32s cubic-bezier(.22,.9,.3,1)}
+@keyframes pgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* dashboard */
+.dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:var(--sp-3)}
+.dash-hi{font-size:1.15rem!important;letter-spacing:-.02em!important;text-transform:none!important;color:var(--t)!important;margin:0!important}
+.dash-sub{display:block;font-size:.76rem;color:var(--ink-dim);margin-top:3px}
+.risk-mini{background:#0c1219;border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--sp-3);margin:0 0 var(--sp-3)}
+.rm-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink-dim);padding:3px 0}
+.rm-row b{font-variant-numeric:tabular-nums;font-size:.86rem}
+.rm-bar{height:6px;border-radius:99px;background:#1a2431;overflow:hidden;margin:8px 0 8px}
+.rm-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22c55e,#4ade80);transition:width .45s cubic-bezier(.22,.9,.3,1),background .3s}
+.rm-bar i.loss{background:linear-gradient(90deg,#ef4444,#f87171)}
+.rm-note{margin:0;font-size:.74rem}
+.more-tools{margin-top:var(--sp-2);border:1px dashed #2a3a4d;border-radius:var(--radius-sm);padding:0 12px 12px}
+.more-tools summary{cursor:pointer;list-style:none;padding:12px 2px;font-size:.82rem;font-weight:600;color:#9cc4ff;display:flex;justify-content:space-between;align-items:center}
+.more-tools summary::-webkit-details-marker{display:none}
+.more-tools summary::after{content:"+";font-size:1.15rem;line-height:1;transition:transform .2s}
+.more-tools[open] summary::after{transform:rotate(45deg)}
+.more-tools .tiles{margin-top:2px}
+
+/* profit / loss result notice */
+.tpsl{position:fixed;left:12px;right:12px;bottom:96px;max-width:460px;margin:auto;z-index:58;display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--radius);border:1px solid #ffffff14;backdrop-filter:blur(8px);animation:tpslIn .35s cubic-bezier(.22,.9,.3,1)}
+.tpsl.win{background:linear-gradient(135deg,#0d2a1c,#10241a);border-color:#1f9d55;box-shadow:0 12px 36px #05201299,0 0 0 1px #22c55e33 inset}
+.tpsl.loss{background:linear-gradient(135deg,#2a1010,#241212);border-color:#b83a3a;box-shadow:0 12px 36px #20080899,0 0 0 1px #ef444433 inset}
+.tpsl-ico{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05rem;color:#fff}
+.tpsl.win .tpsl-ico{background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:0 0 0 4px #22c55e22}
+.tpsl.loss .tpsl-ico{background:linear-gradient(135deg,#b91c1c,#ef4444);box-shadow:0 0 0 4px #ef444422}
+.tpsl-txt{flex:1;min-width:0}
+.tpsl-txt b{display:block;font-size:.92rem;font-family:var(--font-head);letter-spacing:-.01em}
+.tpsl.win .tpsl-txt b{color:#86efac}
+.tpsl.loss .tpsl-txt b{color:#fca5a5}
+.tpsl-txt span{display:block;font-size:.78rem;color:#cbd5e1;margin-top:2px}
+.tpsl-x{width:auto;flex:none;margin:0;padding:2px 9px;background:#ffffff14;border:0;color:#e2e8f0;font-size:1.1rem;line-height:1.4;box-shadow:none}
+@keyframes tpslIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+body.in .tpsl{bottom:54px}
+
+/* light theme for new blocks */
+html[data-theme="light"] .risk-mini{background:#f6f9fd;border-color:#d8e0ea}
+html[data-theme="light"] .rm-bar{background:#e4ebf3}
+html[data-theme="light"] .more-tools{border-color:#cdd9e6}
+html[data-theme="light"] .tpsl.win{background:linear-gradient(135deg,#ecfdf3,#e6f8ee);border-color:#86d3a3;box-shadow:0 12px 30px #15803d1f}
+html[data-theme="light"] .tpsl.loss{background:linear-gradient(135deg,#fff1f1,#fdeaea);border-color:#e5a3a3;box-shadow:0 12px 30px #b91c1c1f}
+html[data-theme="light"] .tpsl.win .tpsl-txt b{color:#15803d}
+html[data-theme="light"] .tpsl.loss .tpsl-txt b{color:#b91c1c}
+html[data-theme="light"] .tpsl-txt span{color:#475569}
+html[data-theme="light"] .tpsl-x{background:#0f1a2814;color:#0f1a28}
+@media(max-width:380px){.tpsl{padding:12px;gap:10px}.tpsl-txt b{font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){.pg,.tpsl{animation:none}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <a class="wa-float" href="https://wa.me/260976483912?s=t" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.38 4 15c0 2.34.68 4.6 1.96 6.54L4 29l7.7-1.9A12.05 12.05 0 0 0 16.04 27C22.68 27 28 21.62 28 15S22.68 3 16.04 3Zm0 21.8c-1.78 0-3.52-.5-5.04-1.44l-.36-.22-4.56 1.12 1.2-4.4-.24-.38A9.7 9.7 0 0 1 6.3 15c0-5.36 4.4-9.72 9.74-9.72 5.36 0 9.66 4.36 9.66 9.72 0 5.34-4.3 9.8-9.66 9.8Zm5.34-7.28c-.3-.14-1.74-.86-2-.96-.28-.1-.46-.14-.66.14-.2.3-.76.96-.92 1.16-.18.2-.34.22-.64.08-.3-.14-1.24-.46-2.36-1.46-.88-.78-1.46-1.74-1.64-2.04-.16-.3-.02-.46.14-.6.14-.14.3-.34.44-.5.14-.18.2-.3.3-.5.1-.2.04-.38-.02-.52-.08-.14-.66-1.6-.9-2.18-.24-.58-.48-.5-.66-.5h-.56c-.2 0-.52.08-.8.38-.26.3-1.04 1.02-1.04 2.48s1.06 2.88 1.2 3.08c.16.2 2.1 3.2 5.06 4.48.7.3 1.26.48 1.7.62.72.22 1.36.2 1.88.12.58-.08 1.74-.72 1.98-1.4.24-.7.24-1.28.16-1.4-.06-.12-.26-.2-.56-.34Z"/></svg><span class="tip">Contact us</span></a>
@@ -528,6 +616,11 @@ html[data-theme="light"] #xmlView .xcv{background-color:#f3f5f8;background-image
 </div></div>
 <div id="boot" class="hid"><b style="font-size:1.3rem;letter-spacing:2px">TRADING HUB</b><small style="color:var(--m)">Smart trading tools</small>
 <span id="bootTxt" class="sub" style="margin:8px 0 0">Initializing Deriv account…</span><div class="pb"><i></i></div></div>
+<div id="tpsl" class="tpsl hid" role="status" aria-live="polite">
+  <div class="tpsl-ico" id="tpslIco">✓</div>
+  <div class="tpsl-txt"><b id="tpslTitle">Take profit hit</b><span id="tpslBody"></span></div>
+  <button class="tpsl-x" onclick="hideTpSl()" aria-label="Close">×</button>
+</div>
 <div id="botStatus" class="card ai hid"><b id="botName"></b><p class="sub" id="botWait" style="margin:4px 0 0"></p><button class="dn" onclick="stopBot('Stopped by you')">Stop bot</button></div>
 
 <section id="login">
@@ -679,22 +772,35 @@ html[data-theme="light"] #xmlView .xcv{background-color:#f3f5f8;background-image
   <div id="botList"></div>
 </section>
 
-<section id="p-dash" class="card pg"><h2 id="hello">Hello!</h2>
+<section id="p-dash" class="card pg">
+<div class="dash-head"><div><h2 id="hello" class="dash-hi">Hello!</h2><span class="dash-sub">Your session at a glance</span></div></div>
 <div class="stats"><div><small>Balance</small><b id="dBal">0.00</b></div><div><small>Win rate</small><b id="dWr">0%</b></div><div><small>Profit</small><b id="dP">0.00</b></div><div><small>Trades</small><b id="dN">0</b></div></div>
+<div class="risk-mini">
+  <div class="rm-row"><span>Take profit</span><b id="rmTp" class="pos">$10.00</b></div>
+  <div class="rm-row"><span>Stop loss</span><b id="rmSl" class="neg">$20.00</b></div>
+  <div class="rm-bar"><i id="rmFill" style="width:0%"></i></div>
+  <p class="sub rm-note" id="rmNote">Set your targets in Trade settings. The bot stops itself when either is hit.</p>
+</div>
 <p class="sub warn" id="connNote">Live prices are running. Placing trades needs the trading connection; check the Results log if it does not open.</p>
-<p class="sub">Log in, choose a market in Trade settings, then open a tool from the menu above.</p>
+<h2 class="sec-h">Quick start</h2>
 <div class="tiles">
-  <button onclick="tab('gate')">Demo Gate<small>Real and Demo together</small></button>
-  <button onclick="tab('builder')">Bot Builder<small>Build your own</small></button>
-  <button onclick="tab('bulk')">Bulk Trader<small>Trade in bursts</small></button>
-  <button onclick="tab('analysis')">Analysis Tool<small>Dominating digits</small></button>
   <button onclick="tab('manual')">Manual Trader<small>Chart and live payouts</small></button>
   <button onclick="tab('free')">Free Bots<small>Pattern bots</small></button>
-  <button onclick="tab('premium')">Premium Bots<small>Reversal AI</small></button>
-  <button onclick="tab('quick')">Quick Bot<small>One at a time</small></button>
-  <button onclick="tab('auto')">Auto Trader<small>Your own rule</small></button>
-  <button onclick="tab('signal')">Signal AI<small>Market scanner</small></button>
-</div></section>
+  <button onclick="tab('analysis')">Analysis Tool<small>Dominating digits</small></button>
+</div>
+<details class="more-tools">
+  <summary>All tools</summary>
+  <div class="tiles">
+    <button onclick="tab('gate')">Demo Gate<small>Real and Demo together</small></button>
+    <button onclick="tab('builder')">Bot Builder<small>Build your own</small></button>
+    <button onclick="tab('bulk')">Bulk Trader<small>Trade in bursts</small></button>
+    <button onclick="tab('premium')">Premium Bots<small>Reversal AI</small></button>
+    <button onclick="tab('quick')">Quick Bot<small>One at a time</small></button>
+    <button onclick="tab('auto')">Auto Trader<small>Your own rule</small></button>
+    <button onclick="tab('signal')">Signal AI<small>Market scanner</small></button>
+  </div>
+</details>
+</section>
 
 <section id="p-builder" class="card pg hid"><h2>Bot Builder</h2>
 <p class="sub">Build your own bot from blocks. It trades one contract at a time and waits for each result. Market, stake, ticks, take profit and stop loss come from the settings card above.</p>
@@ -1041,12 +1147,12 @@ function onContract(d){
   if(bot&&p>0&&bot.winsStop){bot.wins=(bot.wins||0)+1;if(bot.wins>=bot.winsStop)stopBot("Reached "+bot.winsStop+" wins")}
   log((p>0?"✅ Won +":"❌ Lost ")+p.toFixed(2));renderStats();
   if(bot){const r=sess.p-bot.p0,tp=bot.cfg&&bot.cfg.tp!=null?bot.cfg.tp:+$("tp").value,sl=bot.cfg&&bot.cfg.sl!=null?bot.cfg.sl:+$("sl").value;
-    if(tp>0&&r>=tp)stopBot("Take profit reached (+"+r.toFixed(2)+")");
-    else if(sl>0&&r<=-sl)stopBot("Stop loss reached ("+r.toFixed(2)+")")}
+    if(tp>0&&r>=tp){showTpSl("tp",r,tp);stopBot("Take profit reached (+"+r.toFixed(2)+")")}
+    else if(sl>0&&r<=-sl){showTpSl("sl",r,sl);stopBot("Stop loss reached ("+r.toFixed(2)+")")}}
   settle();
 }
 function settle(){if(pend===0&&bot)bot.busy=false}
-function renderStats(){$("connNote").classList.toggle("hid",live());$("dN").textContent=sess.n;$("dWr").textContent=(sess.n?Math.round(100*sess.w/sess.n):0)+"%";$("dP").textContent=sess.p.toFixed(2);$("dBal").textContent=$("hbal").textContent;$("sN").textContent=sess.n;$("sW").textContent=sess.w;$("sL").textContent=sess.l;$("sP").textContent=sess.p.toFixed(2);
+function renderStats(){updateRiskMini();$("connNote").classList.toggle("hid",live());$("dN").textContent=sess.n;$("dWr").textContent=(sess.n?Math.round(100*sess.w/sess.n):0)+"%";$("dP").textContent=sess.p.toFixed(2);$("dBal").textContent=$("hbal").textContent;$("sN").textContent=sess.n;$("sW").textContent=sess.w;$("sL").textContent=sess.l;$("sP").textContent=sess.p.toFixed(2);
   $("sS").textContent=sess.s.toFixed(2);$("sY").textContent=sess.y.toFixed(2);$("sR").textContent=(sess.n?Math.round(100*sess.w/sess.n):0)+"%";
   const t=$("txT");t.innerHTML='<tr><th>Type</th><th>Entry/Exit spot</th><th style="text-align:right">Buy price and P/L</th></tr>';
   Object.values(sess.live||{}).reverse().forEach(r=>txRow(t,r.k,"","",r.s,null,r.t));
@@ -2179,6 +2285,32 @@ function xvDownload(){
   var txt=new XMLSerializer().serializeToString(xb.doc),a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([txt],{type:"text/xml"}));a.download=(xb.name||"bot")+".xml";document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+
+function showTpSl(kind,p,lim){
+  const box=$("tpsl");if(!box)return;
+  const win=kind==="tp";
+  box.classList.remove("hid","win","loss");
+  box.classList.add(win?"win":"loss");
+  $("tpslIco").textContent=win?"✓":"!";
+  $("tpslTitle").textContent=win?"Congratulations — take profit hit!":"Sorry — stop loss hit";
+  $("tpslBody").textContent=(win?"Session closed at +$":"Session closed at -$")+Math.abs(p).toFixed(2)+(lim?" after reaching your $"+Math.abs(lim).toFixed(2)+" target.":".");
+  clearTimeout(showTpSl.t);showTpSl.t=setTimeout(hideTpSl,12000);
+}
+function hideTpSl(){const b=$("tpsl");if(b)b.classList.add("hid")}
+function updateRiskMini(){
+  const tp=+$("tp").value||0,sl=+$("sl").value||0,p=(typeof sess!=="undefined"&&sess.p)||0;
+  if($("rmTp"))$("rmTp").textContent="$"+tp.toFixed(2);
+  if($("rmSl"))$("rmSl").textContent="$"+sl.toFixed(2);
+  const fill=$("rmFill"),note=$("rmNote");
+  if(!fill||!note)return;
+  let pct=0;
+  if(p>=0&&tp>0)pct=Math.min(100,100*p/tp);
+  if(p<0&&sl>0)pct=Math.min(100,100*-p/sl);
+  fill.style.width=pct+"%";
+  fill.className=p<0?"loss":"";
+  const left=p>=0?tp-p:sl+p;
+  note.textContent=p===0?"Set your targets in Trade settings. The bot stops itself when either is hit.":(p>=0?"$"+Math.max(0,left).toFixed(2)+" to your take profit.":"$"+Math.max(0,left).toFixed(2)+" from your stop loss.");
 }
 </script>
 </body>
