@@ -737,6 +737,23 @@ html[data-theme="light"] .guide-tag{background:#eaf1fb;border-color:#c7d9f2;colo
 html[data-theme="light"] .ov-sum,html[data-theme="light"] .ov-row{background:#f6f9fd;border-color:#d8e0ea}
 html[data-theme="light"] .ov-res.wait{background:#eef3f9;color:#5a6b7d;border-color:#d8e0ea}
 html[data-theme="light"] .ov-clear{background:#eef3f9;color:#334155}
+
+/* scanner review */
+.sc-review{margin-top:16px!important}
+.rv-sec{border-radius:12px;border:1px solid var(--line);padding:14px;margin-bottom:10px;background:#0c1219}
+.rv-sec h4{font-family:var(--font-head);font-size:.9rem;letter-spacing:-.01em;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.rv-sec h4::before{content:"";width:8px;height:8px;border-radius:50%}
+.rv-sec.good h4::before{background:#22c55e}
+.rv-sec.bad h4::before{background:#ef4444}
+.rv-sec.strong h4::before{background:#3b82f6}
+.rv-sec ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.rv-sec li{font-size:.82rem;color:#c6d3e2;line-height:1.5}
+.rv-sec.good{border-color:#1f9d5566}
+.rv-sec.bad{border-color:#b83a3a66}
+.rv-sec.strong{border-color:#3b82f666}
+html[data-theme="light"] .rv-sec{background:#f6f9fd;border-color:#d8e0ea}
+html[data-theme="light"] .rv-sec li{color:#334155}
+@media(min-width:1100px){.rv-sec li{font-size:.9rem}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -874,6 +891,45 @@ html[data-theme="light"] .ov-clear{background:#eef3f9;color:#334155}
   <div id="ovLogList" class="ov-list"></div>
   <p class="sub" style="margin:8px 0 0">Over 4 wins if the next digit is 5 to 9. Under 6 wins if the next digit is 0 to 5.</p>
 </div>
+<details class="an-panel sc-review">
+  <summary class="blk-sum"><span>Scanner review</span><small>What works, what doesn't, and what would make it stronger</small></summary>
+  <div class="an-panel-in">
+    <div class="rv-sec good">
+      <h4>What works well</h4>
+      <ul>
+        <li>Watches every volatility market live with a rolling 1,000-tick window.</li>
+        <li>Five-minute throttle per market and side, so the same setup cannot spam you.</li>
+        <li>Clear arming flow: confirm once, then it fires within ten minutes on the signal.</li>
+        <li>Two modes — arm automatically, or confirm every trade yourself.</li>
+        <li>Shows the 3/4 and 6/7 percentages in a table beside the alerts.</li>
+        <li>Sound, on-screen card, and a new alert log that checks every outcome on the next tick.</li>
+      </ul>
+    </div>
+    <div class="rv-sec bad">
+      <h4>Where it falls short</h4>
+      <ul>
+        <li>The qualifying band is arbitrary. Two digits at 10% or less and one between 10% and 10.5% happens often from pure randomness.</li>
+        <li>Digit frequencies drift about a point in a 1,000-tick sample, so many markets qualify by chance at any moment.</li>
+        <li>Watching every market at once multiplies that noise, which makes alerts feel meaningful when they may not be.</li>
+        <li>Three low digits in a row is not predictive, because each digit is independent of the last.</li>
+        <li>No significance test, so a 10.4% reading is treated the same as a genuinely unusual one.</li>
+        <li>Everything is session-based: the log and watch state reset on reload.</li>
+      </ul>
+    </div>
+    <div class="rv-sec strong">
+      <h4>What would make it genuinely strong</h4>
+      <ul>
+        <li>Replace the 10 to 10.5% band with a significance test against the noise expected for that sample size.</li>
+        <li>Let it watch one chosen market, with a calm summary of the strongest qualifying market instead of a ping storm.</li>
+        <li>Persist the alert log and outcome history across reloads, so the hit rate builds over days.</li>
+        <li>Background phone notifications, so it works while the tab is closed.</li>
+        <li>Backtest the exact qualifying rule over 5,000 ticks before trusting it with real money.</li>
+        <li>Show expected versus observed frequency beside every percentage, so noise is obvious at a glance.</li>
+      </ul>
+    </div>
+    <p class="sub" style="margin:12px 0 0">Verdict: strong software, weak predictor. Use the alert log's hit rate as your evidence, and treat every alert as a timing prompt rather than a forecast.</p>
+  </div>
+</details>
 </div></div>
 <div id="spM" class="modal hid"><div class="mbox mxb" style="width:100%"><b>Scanner Parameters</b><p class="sub" id="spInfo" style="margin:4px 0 8px"></p>
   <div class="row r2"><div><label>Stake</label><input id="spStake" type="number" step="0.5" min="0.35" value="0.5"></div><div><label>Martingale</label><input id="spMul" type="number" step="0.1" min="1.1" value="2"></div>
