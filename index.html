@@ -678,6 +678,45 @@ html[data-theme="light"] #p-dash .tiles button{
   box-shadow:0 1px 0 #fff inset,0 10px 22px -20px #0f1a28;
 }
 html[data-theme="light"] #p-dash .tiles button small{color:#5a6b7d}
+
+/* ================= Toasts, empty states, icons, sparkline, guide ================= */
+.toast-host{position:fixed;top:14px;left:12px;right:12px;z-index:80;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{max-width:440px;width:100%;display:flex;align-items:flex-start;gap:10px;padding:13px 14px;border-radius:12px;border:1px solid #2c3a4c;background:linear-gradient(180deg,#18222e,#111924);box-shadow:0 16px 40px -18px #000d;color:#e8f0f9;font-size:.86rem;line-height:1.45;pointer-events:auto;animation:toastIn .28s cubic-bezier(.22,.9,.3,1)}
+.toast.out{animation:toastOut .22s ease forwards}
+.toast .ti{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;background:#2b3a4d;color:#dbe7f5}
+.toast.good{border-color:#1f9d55}.toast.good .ti{background:#16a34a;color:#fff}
+.toast.bad{border-color:#b83a3a}.toast.bad .ti{background:#dc2626;color:#fff}
+@keyframes toastIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-10px)}}
+.empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:26px 12px;border:1px dashed #2b3a4d;border-radius:12px;background:#0d141c}
+.empty b{font-family:var(--font-head);font-size:.92rem;color:#cfe0f3}
+.empty span{font-size:.8rem;color:var(--ink-dim);max-width:340px;line-height:1.5}
+td .empty{border:0;background:transparent;padding:18px 8px}
+.pulse{animation:pulseOp 1.1s ease-in-out infinite}
+@keyframes pulseOp{0%,100%{opacity:.55}50%{opacity:1}}
+.spark-wrap{background:#0c1219;border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px 6px;margin-bottom:12px}
+.spark-lbl{display:block;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink-dim);margin-bottom:4px}
+#spark{width:100%;height:52px;display:block}
+.tile-ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;margin-bottom:6px;background:color-mix(in srgb,var(--tint) 18%,#0d141c);color:var(--tint);border:1px solid color-mix(in srgb,var(--tint) 32%,transparent)}
+.tile-ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#p-dash .tiles button{justify-content:flex-start;align-items:flex-start}
+html[data-theme="light"] .tile-ic{background:color-mix(in srgb,var(--tint) 12%,#fff)}
+.guide{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;background:#04070bcc;backdrop-filter:blur(4px)}
+.guide-card{width:100%;max-width:430px;background:linear-gradient(180deg,#131c27,#0e151d);border:1px solid #2b3a4d;border-radius:18px;padding:24px;box-shadow:0 30px 70px -30px #000;animation:guideIn .32s cubic-bezier(.22,.9,.3,1)}
+.guide-tag{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#9cc4ff;background:#1d2b3d;border:1px solid #2f4a6b;padding:4px 9px;border-radius:99px;margin-bottom:10px}
+.guide-card h3{font-family:var(--font-head);font-size:1.25rem;letter-spacing:-.02em;margin-bottom:16px}
+.guide-steps{display:grid;gap:10px;margin-bottom:16px}
+.guide-steps>div{display:flex;gap:12px;align-items:flex-start}
+.guide-steps em{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.8rem;color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.guide-steps b{display:block;font-size:.92rem;margin-bottom:2px}
+.guide-steps span{font-size:.8rem;color:var(--ink-dim);line-height:1.45}
+@keyframes guideIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+html[data-theme="light"] .toast{background:#fff;color:#16202c;border-color:#d8e0ea}
+html[data-theme="light"] .empty{background:#f6f9fd;border-color:#d8e0ea}
+html[data-theme="light"] .spark-wrap{background:#f6f9fd;border-color:#d8e0ea}
+html[data-theme="light"] .guide-card{background:#fff;border-color:#d8e0ea}
+html[data-theme="light"] .guide-tag{background:#eaf1fb;border-color:#c7d9f2;color:#1d4ed8}
+@media(prefers-reduced-motion:reduce){.toast,.guide-card{animation:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -951,7 +990,7 @@ html[data-theme="light"] #p-dash .tiles button small{color:#5a6b7d}
 <div class="an-panel-in">
 <p class="sub" style="margin-bottom:10px">On a fair synthetic index each digit should appear about 10% of the time. Green means more often than chance, red means less. Anything within a point or two of 10% is normal noise.</p>
 <div class="exp-wrap">
-<table class="exp-t"><thead><tr><th>Digit</th><th>Observed</th><th>Expected</th><th>Deviation</th></tr></thead><tbody id="anExpBody"></tbody></table>
+<table class="exp-t"><thead><tr><th>Digit</th><th>Observed</th><th>Expected</th><th>Deviation</th></tr></thead><tbody id="anExpBody"><tr><td colspan="4"><div class="empty"><b>Nothing analysed yet</b><span>Press Analyse to compare each digit against the 10% you would expect by chance.</span></div></td></tr></tbody></table>
 </div>
 <p class="sub" id="anExpNote" style="margin:10px 0 0">Run an analysis to compare.</p>
 </div></details>
@@ -975,7 +1014,7 @@ html[data-theme="light"] #p-dash .tiles button small{color:#5a6b7d}
   </select></div>
 </div>
 <button class="bl" onclick="btRun()">Run backtest</button>
-<div id="btOut"></div>
+<div id="btOut"><div class="empty"><b>No backtest yet</b><span>Choose a rule above, then press Run backtest to see how it performed on this sample.</span></div></div>
 </div></details>
 <div id="anScan" class="hid"><div class="term" id="anOut">Press Analyse.</div><div id="dfPanel" class="ai hid"><b>Differs bot settings</b>
 <p class="sub" style="margin:4px 0 8px">The bot waits for the coldest digit to appear, then on the next digit trades Differs on it. It runs in the background.</p>
@@ -1015,6 +1054,7 @@ html[data-theme="light"] #p-dash .tiles button small{color:#5a6b7d}
 
 <section id="p-dash" class="card pg">
 <div class="dash-head"><div><h2 id="hello" class="dash-hi">Hello!</h2><span class="dash-sub">Your session at a glance</span></div></div>
+<div class="spark-wrap"><span class="spark-lbl">Session curve</span><canvas id="spark" height="52"></canvas></div>
 <div class="stats"><div><small>Balance</small><b id="dBal">0.00</b></div><div><small>Win rate</small><b id="dWr">0%</b></div><div><small>Profit</small><b id="dP">0.00</b></div><div><small>Trades</small><b id="dN">0</b></div></div>
 <div class="risk-mini">
   <div class="rm-row"><span>Take profit</span><b id="rmTp" class="pos">$10.00</b></div>
@@ -1192,7 +1232,7 @@ async function loginDeriv(signup){
   if(signup)P.prompt="registration";
   location.href=AUTH+"?"+new URLSearchParams(P);
 }
-function useToken(){const t=$("tok").value.trim();if(!t){alert("Paste your token first.");return}connect(t)}
+function useToken(){const t=$("tok").value.trim();if(!t){toast("Paste your token first.");return}connect(t)}
 async function checkToken(tok){
   try{
     const a=await fetch("https://api.derivws.com/trading/v1/options/accounts",{headers:{Authorization:"Bearer "+tok}});
@@ -1354,7 +1394,7 @@ function place(spec,n,fromBot,st){
   if(fromBot&&bot&&(bot.mg||bot.rec||bot.sw)&&bot.stake)o.stake=bot.stake;
   if(st)o.stake=st;
   const bal=+$("hbal").textContent;if(!o.err&&bal>=0&&n*o.stake>bal+1e-9)o.err="Not enough balance: "+n+" trades of $"+o.stake+" cost $"+(n*o.stake).toFixed(2)+" but your balance is $"+bal+".";
-  if(o.err){if(fromBot)stopBot(o.err);else alert(o.err);return false}
+  if(o.err){if(fromBot)stopBot(o.err);else toast(o.err);return false}
   if(!live())return false;
   if(!fromBot)burst={n,done:0,fail:0,w:0,l:0,p:0,stake:o.stake,spec,rec:!!st,market:o.sym};
   rsAuto();log("🚀 "+n+"× "+spec.type+(spec.barrier?" "+spec.barrier:"")+" at $"+o.stake);
@@ -1370,7 +1410,7 @@ function place(spec,n,fromBot,st){
   return true;
 }
 function guard(msg){
-  if(!live()){alert("Trading connection is not open yet. Wait a few seconds, or check the Results log.");return false}
+  if(!live()){toast("Trading connection is not open yet. Wait a few seconds, or check the Results log.");return false}
   return isDemo()||confirm("⚠️ REAL MONEY account.\n"+msg+"\nContinue?");
 }
 function manual(spec){if(guard("Place "+(+$("count").value)+" trades of "+spec.type+"?"))place(spec,+$("count").value)}
@@ -1393,7 +1433,7 @@ function onContract(d){
   settle();
 }
 function settle(){if(pend===0&&bot)bot.busy=false}
-function renderStats(){updateRiskMini();$("connNote").classList.toggle("hid",live());$("dN").textContent=sess.n;$("dWr").textContent=(sess.n?Math.round(100*sess.w/sess.n):0)+"%";$("dP").textContent=sess.p.toFixed(2);$("dBal").textContent=$("hbal").textContent;$("sN").textContent=sess.n;$("sW").textContent=sess.w;$("sL").textContent=sess.l;$("sP").textContent=sess.p.toFixed(2);
+function renderStats(){updateRiskMini();$("connNote").classList.toggle("hid",live());$("dN").textContent=sess.n;$("dWr").textContent=(sess.n?Math.round(100*sess.w/sess.n):0)+"%";$("dP").textContent=money(sess.p,true);$("dP").style.color=sess.p>0?"#4ade80":sess.p<0?"#f87171":"";$("dBal").textContent=money(parseFloat($("hbal").textContent)||0);drawSpark();maybeGuide();$("sN").textContent=sess.n;$("sW").textContent=sess.w;$("sL").textContent=sess.l;$("sP").textContent=money(sess.p,true);
   $("sS").textContent=sess.s.toFixed(2);$("sY").textContent=sess.y.toFixed(2);$("sR").textContent=(sess.n?Math.round(100*sess.w/sess.n):0)+"%";
   const t=$("txT");t.innerHTML='<tr><th>Type</th><th>Entry/Exit spot</th><th style="text-align:right">Buy price and P/L</th></tr>';
   Object.values(sess.live||{}).reverse().forEach(r=>txRow(t,r.k,"","",r.s,null,r.t));
@@ -1441,13 +1481,13 @@ function trig(b){
 }
 function startBot(id){
   const b=BOTS.find(x=>x.id===id);
-  if(bot){alert("A bot is already running. Stop it first.");return}
-  if(!live()){alert("Trading connection is not open yet. Wait a few seconds, or check the Results log.");return}
-  if(!(+$("sl").value>0)){alert("Set a stop loss above 0 before starting a bot.");return}
+  if(bot){toast("A bot is already running. Stop it first.");return}
+  if(!live()){toast("Trading connection is not open yet. Wait a few seconds, or check the Results log.");return}
+  if(!(+$("sl").value>0)){toast("Set a stop loss above 0 before starting a bot.");return}
   if(!guard('Start "'+b.name+'" on '+MK[$("market").value]+'? It will trade automatically until take profit or stop loss.'))return;
   bot={b,name:b.name,busy:false,p0:sess.p,n:b.burst?0:1};if(b.t==="dif"){bot.sum=1;bot.df={d:null,lost:[]}}if(b.t==="sw"){const base=+$("stake").value;bot.sum=1;bot.stake=base;bot.sw={i:0,loss:0,base,r4:.95,cap:Math.max(base,+$("sl").value||0)}}showBot();log("🤖 Started "+b.name);
 }
-function stopBot(why){if(bot)log("🛑 Bot stopped: "+why);const sb=bot;bot=null;showBot();if(sb&&sb.sum)botSummary(sb,why);else if(why&&why!=="Stopped by you")alert("Bot stopped: "+why)}
+function stopBot(why){if(bot)log("🛑 Bot stopped: "+why);const sb=bot;bot=null;showBot();if(sb&&sb.sum)botSummary(sb,why);else if(why&&why!=="Stopped by you")toast("Bot stopped: "+why)}
 function showBot(){
   $("botStatus").classList.toggle("hid",!bot);$("bdState").textContent=bot?bot.name+" is running":"Bot is not running";
   if(bot){$("botName").textContent=bot.name+" is running";$("botWait").textContent=bot.levels?"Watching "+MK[(bot.cfg&&bot.cfg.market)||$("market").value]+" · martingale level "+bot.level+"/"+bot.levels+" · next stake $"+bot.stake.toFixed(2):"Watching "+MK[(bot.cfg&&bot.cfg.market)||$("market").value]+" for its pattern…"}
@@ -1489,9 +1529,9 @@ function openMarket(){
   mws.onclose=()=>{subId=null;$("liveDot").classList.remove("on");$("liveTxt").textContent="Reconnecting…";if(!ok){mTry++;if(++mFail<=4)log("Market feed address failed, trying the backup…")}setTimeout(openMarket,ok?1500:3000)};
 }
 function launch(b,name,x){
-  if(bot){alert("A bot is already running. Stop it first.");return}
-  if(!live()){alert("Trading connection is not open yet. Wait a few seconds, or check the Results log.");return}
-  if(!(+$("sl").value>0)){alert("Set a stop loss above 0 before starting a bot.");return}
+  if(bot){toast("A bot is already running. Stop it first.");return}
+  if(!live()){toast("Trading connection is not open yet. Wait a few seconds, or check the Results log.");return}
+  if(!(+$("sl").value>0)){toast("Set a stop loss above 0 before starting a bot.");return}
   if(!guard('Start "'+name+'" on '+MK[$("market").value]+'? It trades automatically until take profit or stop loss.'))return;
   bot=Object.assign({b,name,busy:false,p0:sess.p},x||{});showBot();log("🤖 Started "+name);
 }
@@ -1502,9 +1542,9 @@ function startAuto(){
   const config={n:1,stake:base,mg};
   if(mg){
     const mul=+$("aMul").value,levels=+$("aLevels").value,cap=+$("aCap").value;
-    if(!(Number.isFinite(mul)&&mul>1)){alert("Martingale multiplier must be greater than 1.");return}
-    if(!(Number.isInteger(levels)&&levels>=1&&levels<=10)){alert("Martingale levels must be between 1 and 10.");return}
-    if(!(Number.isFinite(cap)&&cap>=base)){alert("Maximum stake must be at least your base stake.");return}
+    if(!(Number.isFinite(mul)&&mul>1)){toast("Martingale multiplier must be greater than 1.");return}
+    if(!(Number.isInteger(levels)&&levels>=1&&levels<=10)){toast("Martingale levels must be between 1 and 10.");return}
+    if(!(Number.isFinite(cap)&&cap>=base)){toast("Maximum stake must be at least your base stake.");return}
     Object.assign(config,{mul,levels,cap,level:1});
   }
   launch({t:"rule",n,cond:$("aCond").value,spec:parseAct($("aAct").value)},"Auto Trader rule",config)
@@ -1542,7 +1582,7 @@ function drawChart(){
 function refreshViews(){if(!$("p-bulk").classList.contains("hid"))bmdHint();if(!$("p-manual").classList.contains("hid"))mtDraw();if(!$("p-bulk").classList.contains("hid")||!$("p-manual").classList.contains("hid"))renderDigits();if(!$("p-chart").classList.contains("hid"))drawChart();if(!$("p-signal").classList.contains("hid"))renderBars()}
 function calcRisk(){
   const cap=+$("rCap").value,b=+$("rBase").value,m=+$("rMul").value||2;
-  if(!(cap>0&&b>0)){alert("Enter capital and base stake.");return}
+  if(!(cap>0&&b>0)){toast("Enter capital and base stake.");return}
   const sl=+(cap*0.08).toFixed(2),tp=+(cap*0.07).toFixed(2);let rows="",tot=0,safe=0;
   for(let i=1;i<=6;i++){const st=b*Math.pow(m,i-1);tot+=st;if(tot<=sl)safe=i;rows+="<tr><td>#"+i+"</td><td>$"+st.toFixed(2)+"</td><td>$"+tot.toFixed(2)+"</td></tr>"}
   $("rOut").innerHTML='<p class="sub">Suggested stop loss <b>$'+sl+'</b> (8% of capital) and take profit <b>$'+tp+'</b> (7%). At this ladder your stop loss allows about <b>'+safe+'</b> losses in a row.</p><table><tr><th>Step</th><th>Stake</th><th>Total at risk</th></tr>'+rows+'</table><button class="bl" style="margin-top:8px" onclick="$(\'tp\').value='+tp+';$(\'sl\').value='+sl+'">Use these limits</button><p class="sub warn">These are risk limits, not a way to guarantee profit.</p>';
@@ -1629,7 +1669,7 @@ function ovPing(s,k,r){
 /* step 2: you confirm, it is armed on that one market and strategy */
 function ovArm(s,k,el){
   const S=OVS[k],st=+$("ovStake").value,tk=Math.round(+$("ovTicks").value),mx=Math.round(+$("ovMax").value)||1;
-  if(!(st>=0.35)||!(tk>=1&&tk<=10)||!(mx>=1&&mx<=10)){alert("Stake must be at least 0.35, contract ticks 1 to 10 and max trades 1 to 10.");return}
+  if(!(st>=0.35)||!(tk>=1&&tk<=10)||!(mx>=1&&mx<=10)){toast("Stake must be at least 0.35, contract ticks 1 to 10 and max trades 1 to 10.");return}
   if(!guard("Arm "+S.name+" on "+MK[s]+": it will place up to "+mx+" trade(s) of $"+st+" ("+tk+" tick) automatically when the signal appears, with no further confirmation."))return;
   ovDisarm("replaced");ov.arm={s,k,n:0,max:mx,st,tk,exp:Date.now()+600000};el.remove();ovArmCard();
 }
@@ -1661,7 +1701,7 @@ function ovAlert(s,k,r,seq){
 }
 function ovConfirm(s,k,el){
   const S=OVS[k],st=+$("ovStake").value,tk=Math.round(+$("ovTicks").value);
-  if(!(st>=0.35)||!(tk>=1&&tk<=10)){alert("Stake must be at least 0.35 and contract ticks 1 to 10.");return}
+  if(!(st>=0.35)||!(tk>=1&&tk<=10)){toast("Stake must be at least 0.35 and contract ticks 1 to 10.");return}
   if(!guard("Trade "+S.name+" on "+MK[s]+" for $"+st+" over "+tk+" tick(s)?"))return;
   if($("market").value!==s){$("market").value=s;subTicks()}
   $("stake").value=st;$("ticks").value=tk;
@@ -1693,7 +1733,7 @@ function saveBot(){const o={};SV.forEach(k=>o[k]=$(k).value);dl("trading-hub-bot
 function loadBot(i){
   const f=i.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{if(/\.xml$/i.test(f.name)||/^\s*</.test(r.result)){tab("builder");xmlLoad(r.result,f.name.replace(/\.xml$/i,""));return}   /* XML bots go to the Bot Builder */
-    try{const o=JSON.parse(r.result);SV.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});subTicks();log("📂 Bot file loaded")}catch(e){alert("That file is not a valid bot file. Use a bot XML file (from Deriv Bot) or a .json file saved with Save bot file.")}};
+    try{const o=JSON.parse(r.result);SV.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});subTicks();log("📂 Bot file loaded")}catch(e){toast("That file is not a valid bot file. Use a bot XML file (from Deriv Bot) or a .json file saved with Save bot file.")}};
   r.readAsText(f);i.value="";
 }
 document.addEventListener("click",e=>{
@@ -1716,7 +1756,7 @@ function drawer(o){$("drawer").classList.toggle("open",o);$("scrim").classList.t
 function go(t){tab(t);drawer(false);window.scrollTo(0,0)}
 function openRisk(){drawer(false);$("risk").classList.remove("hid")}
 function riskClose(){try{localStorage.setItem("riskOK","1")}catch(e){}$("risk").classList.add("hid")}
-function helpMe(){drawer(false);alert("How it works\n1. Pick a market, stake and number of trades.\n2. Use Bulk Trader, a bot or the Quick Bot.\n3. Watch Summary and Transactions.\n4. Always set a stop loss and start on a Demo account.")}
+function helpMe(){drawer(false);toast("How it works\n1. Pick a market, stake and number of trades.\n2. Use Bulk Trader, a bot or the Quick Bot.\n3. Watch Summary and Transactions.\n4. Always set a stop loss and start on a Demo account.")}
 /* ---------- bulk trader: scanner, session summary, recovery ---------- */
 let burst=null,rec=null,sigBest=null,mx={on:false,res:[],i:0,keys:[]};
 const MXC=[{t:"DIGITEVEN",l:"EVEN",p:.5,f:x=>x%2===0},{t:"DIGITODD",l:"ODD",p:.5,f:x=>x%2===1},
@@ -1734,7 +1774,7 @@ function pickType(){
 }
 function runBulk(){
   if($("bScope").value==="a"){openMatrix();mxStart();return}
-  if(digits.length<30){alert("Wait for 30 ticks first.");return}
+  if(digits.length<30){toast("Wait for 30 ticks first.");return}
   const s=pickType();
   if(guard("Run "+(+$("count").value)+" trades of "+s.type+(s.barrier?" "+s.barrier:"")+" at $"+$("stake").value+"?"))place(s,+$("count").value);
 }
@@ -1762,9 +1802,9 @@ function analyseDigits(D,pr){
 }
 function mxStart(){
   if(mx.on){mx.on=false;mxLogLine("Scan stopped.");setMxBtn();return}
-  if(!mlive()){alert("The live market feed is not connected yet.");return}
+  if(!mlive()){toast("The live market feed is not connected yet.");return}
   const st=+$("mxStake").value,ct=+$("mxCount").value,tk=Math.round(+$("mxTicks").value);
-  if(!(st>=0.35)||!(ct>=1)||!(tk>=1&&tk<=10)){alert("Stake must be at least 0.35, bulk trades 1 or more and ticks 1 to 10.");return}
+  if(!(st>=0.35)||!(ct>=1)||!(tk>=1&&tk<=10)){toast("Stake must be at least 0.35, bulk trades 1 or more and ticks 1 to 10.");return}
   $("stake").value=st;$("count").value=ct;$("ticks").value=tk;
   mx={on:true,res:[],i:0,keys:Object.keys(MK),after:"place"};
   $("mxLog").innerHTML="";$("mxBar").style.width="0";$("mxProg").textContent="";setMxBtn();mxNext();
@@ -1814,7 +1854,7 @@ function checkBurst(){
 }
 function startRecovery(){
   $("sess").classList.add("hid");if(!rec)return;
-  if(!mlive()){alert("The live market feed is not connected yet.");return}
+  if(!mlive()){toast("The live market feed is not connected yet.");return}
   rec.wait=true;toast("Analysing "+MK[rec.market]+" for a different prediction…");
   msend({ticks_history:rec.market,count:1000,end:"latest",style:"ticks",req_id:300});
 }
@@ -1833,7 +1873,7 @@ function recHist(d){
 }
 /* ---------- signal AI: analysis and signal bot ---------- */
 function sigAnalyse(){
-  if(!mlive()){alert("The live market feed is not connected yet.");return}
+  if(!mlive()){toast("The live market feed is not connected yet.");return}
   mx={on:true,res:[],i:0,keys:Object.keys(MK),after:"signal"};$("mxLog").innerHTML="";$("mxBar").style.width="0";mxNext();
 }
 function showSignal(res){
@@ -1852,7 +1892,7 @@ function bpGo(){
 /* ---------- account tabs ---------- */
 function accT(d,q){
   const ix=AC.map((x,i)=>i).filter(i=>!!AC[i].demo===!!d);
-  if(!ix.length){if(q&&AC.length)return accT(!d,0);if(!q)alert("No "+(d?"demo":"real")+" account found.");return}
+  if(!ix.length){if(q&&AC.length)return accT(!d,0);if(!q)toast("No "+(d?"demo":"real")+" account found.");return}
   $("accSel").innerHTML="";ix.forEach(i=>{const x=AC[i];$("accSel").add(new Option(x.id+(x.cur?" ("+x.cur+")":""),i))});
   $("aDemo").style.outline=d?"2px solid #3b82f6":"";$("aReal").style.outline=d?"":"2px solid #3b82f6";
   switchAcc();openTrading();
@@ -1889,7 +1929,7 @@ function aiSetMode(m){
 }
 function aiScan(){
   if(ai.on){ai.on=false;clearTimeout(ai.to);aiStat("Scan stopped.");aiBtns();return}
-  if(!mlive()){alert("The live market feed is not connected yet.");return}
+  if(!mlive()){toast("The live market feed is not connected yet.");return}
   ai.depth=Math.min(5000,+$("aiDepth").value||3000);
   ai.on=true;ai.res=[];ai.i=0;ai.best=null;ai.keys=Object.keys(MK);$("aiRes").classList.add("hid");$("aiLoad").disabled=true;aiBtns();aiStat("Scanning…");aiNext();
 }
@@ -1957,10 +1997,10 @@ function aiDone(){
 }
 function aiLoadBot(){if(!ai.best)return;$("spInfo").textContent=MK[ai.best.s]+" | "+ai.best.c.l+(ai.best.c.circ?" | trades when the cursor lands in the losing zone":"");$("spM").classList.remove("hid")}
 function launchCfg(b,name,cfg,x){
-  if(bot){alert("A bot is already running. Stop it first.");return false}
-  if(!live()){alert("Trading connection is not open yet. Wait a few seconds, or check the Results log.");return false}
-  if(!(cfg.stake>=0.35)){alert("Stake must be at least 0.35.");return false}
-  if(!(cfg.sl>0)){alert("Set a stop loss above 0 before starting a bot.");return false}
+  if(bot){toast("A bot is already running. Stop it first.");return false}
+  if(!live()){toast("Trading connection is not open yet. Wait a few seconds, or check the Results log.");return false}
+  if(!(cfg.stake>=0.35)){toast("Stake must be at least 0.35.");return false}
+  if(!(cfg.sl>0)){toast("Set a stop loss above 0 before starting a bot.");return false}
   if(!guard('Start "'+name+'" on '+MK[cfg.market]+'? It trades one contract at a time until a stop rule is hit.'))return false;
   if($("market").value!==cfg.market){$("market").value=cfg.market;subTicks()}
   bot=Object.assign({b,name,cfg,busy:false,p0:sess.p,n:1,sum:1,tn:0,tw:0,tl:0,stake:cfg.stake},x||{});showBot();log("🤖 Started "+name);
@@ -1969,7 +2009,7 @@ function launchCfg(b,name,cfg,x){
 function spGo(){
   const b=ai.best;if(!b)return;
   const st=+$("spStake").value,sl=+$("spSl").value,k=Math.max(1,Math.min(5,Math.round(+$("spDig").value)||1)),tk=Math.round(+$("aiTicks").value)||1;
-  if(!(tk>=1&&tk<=10)){alert("Contract ticks must be 1 to 10.");return}
+  if(!(tk>=1&&tk<=10)){toast("Contract ticks must be 1 to 10.");return}
   $("spM").classList.add("hid");
   if(b.c.circ&&$("sample").value!=="1000"){$("sample").value="1000";subTicks()}
   const ok=launchCfg(b.c.circ?{t:"circ",c:b.c,spec:{type:b.c.t,barrier:b.c.b}}:{t:"conf",k,f:b.c.f,spec:{type:b.c.t,barrier:b.c.b}},"Scanner bot ("+b.c.l+")",{market:b.s,stake:st,ticks:tk,sl,tp:0},
@@ -2044,7 +2084,7 @@ let xb=null;
 function xmlPick(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>xmlLoad(r.result,f.name.replace(/\.xml$/i,""));r.readAsText(f);i.value=""}
 function xmlLoad(txt,name){
   const doc=new DOMParser().parseFromString(txt,"application/xml");
-  if(doc.getElementsByTagName("parsererror").length||!doc.getElementsByTagName("block").length){alert("That is not a valid bot XML file.");return}
+  if(doc.getElementsByTagName("parsererror").length||!doc.getElementsByTagName("block").length){toast("That is not a valid bot XML file.");return}
   xmlSetup(doc,name);xmlRender();
 }
 function xmlSetup(doc,name){
@@ -2065,7 +2105,7 @@ function runXml(){
   if(!xb||xb.bad.length)return;
   const E={vars:{},res:null,buy:null,again:false};let st,du;
   try{xr(xb.init,E);const q=n=>xb.opt&&xV(xb.opt,n)?+xe(xV(xb.opt,n),E):null;st=Math.round(100*q("AMOUNT"))/100;du=Math.round(q("DURATION"))||1}
-  catch(e){alert("Imported bot error: "+e.message);return}
+  catch(e){toast("Imported bot error: "+e.message);return}
   launchCfg({t:"xml",E,before:xb.before,after:xb.after,opt:xb.opt},xb.name,{market:xb.sym,stake:st,ticks:du,sl:+$("sl").value,tp:+$("tp").value},{});
 }
 /* ---------- auto-switcher free bots ---------- */
@@ -2149,9 +2189,9 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollOpen(t
 /* ---------- differs bot (Analysis Tool): touch the coldest digit, then Differs on the next digit ---------- */
 function dfrStart(){
   if(bot){stopBot("Stopped by you");return}
-  const pk=an.picks[1];if(!pk||pk.spec.type!=="DIGITDIFF"){alert("Run the analysis first.");return}
+  const pk=an.picks[1];if(!pk||pk.spec.type!=="DIGITDIFF"){toast("Run the analysis first.");return}
   const d=+pk.spec.barrier,st=+$("dfStake").value,runs=Math.round(+$("dfRuns").value)||0,sl=+$("dfSl").value;
-  if(!(runs>=1)){alert("Set the number of runs (1 or more).");return}
+  if(!(runs>=1)){toast("Set the number of runs (1 or more).");return}
   launchCfg({t:"dfr"},"Differs bot (digit "+d+")",{market:an.sym,stake:st,ticks:1,sl,tp:0},{dfr:{d,st:0},maxRuns:runs});
 }
 function dfrStatus(){
@@ -2204,9 +2244,9 @@ function mtProp(d){const i=d.echo_req.req_id-700;mtShow(i,d.error||!d.proposal?n
 function mtShow(i,p){$(i?"mtPB":"mtPA").textContent=p?(+p.payout).toFixed(2)+" "+cur:"--";$(i?"mtBP":"mtAP").textContent=p?((p.payout/p.ask_price-1)*100).toFixed(2)+"%":"--"}
 function mtBuy(i){
   const s=mtSpec(i),st=+$("mtStake").value,tk=Math.round(+$("mtTicks").value);
-  if(s.type==="DIGITOVER"&&mtD>8){alert("Over needs a digit from 0 to 8.");return}
-  if(s.type==="DIGITUNDER"&&mtD<1){alert("Under needs a digit from 1 to 9.");return}
-  if(!(st>=0.35)){alert("Stake must be at least 0.35.");return}
+  if(s.type==="DIGITOVER"&&mtD>8){toast("Over needs a digit from 0 to 8.");return}
+  if(s.type==="DIGITUNDER"&&mtD<1){toast("Under needs a digit from 1 to 9.");return}
+  if(!(st>=0.35)){toast("Stake must be at least 0.35.");return}
   if(!guard("Place 1 trade: "+MT[$("mtType").value][i][1]+(s.barrier?" "+s.barrier:"")+" at $"+st+" for "+tk+" ticks?"))return;
   $("stake").value=st;$("ticks").value=tk;
   if(place(s,1))burst=null;
@@ -2243,14 +2283,14 @@ function anView(v){$("anCirc").classList.toggle("hid",v!=="c");$("anScan").class
 function anOpen(){const m=$("anMkt");if(!m.options.length){m.innerHTML=mkOpts();m.value=$("market").value||m.options[0].value}anRun()}
 function anRun(){
   if(!mlive()){$("anInfo").textContent="Log in to analyse live ticks.";return}
-  if(an.busy)return;an.busy=true;an.sym=$("anMkt").value;
+  if(an.busy)return;an.busy=true;an.sym=$("anMkt").value;$("anInfo").textContent="Loading ticks…";$("anInfo").classList.add("pulse");
   msend({ticks_history:an.sym,count:Math.min(5000,+$("anN").value||500),end:"latest",style:"ticks",req_id:600});
   clearTimeout(an.to);an.to=setTimeout(()=>{an.busy=false},10000);
 }
 function anHist(d){
   an.busy=false;clearTimeout(an.to);
   if(!d.history||!d.history.prices)return;
-  const pip=d.pip_size||2,pr=d.history.prices;an.D=pr.map(v=>dig(v,pip));an.P=pr[pr.length-1];anRender();
+  const pip=d.pip_size||2,pr=d.history.prices;an.D=pr.map(v=>dig(v,pip));an.P=pr[pr.length-1];$("anInfo").classList.remove("pulse");anRender();
 }
 function anAutoSet(){clearInterval(an.iv);const v=+$("anAuto").value;if(v)an.iv=setInterval(()=>{if(!$("p-analysis").classList.contains("hid"))anRun()},v)}
 function anRender(){
@@ -2591,6 +2631,93 @@ function btRun(){
     '<div><small>Edge</small><b class="'+(edge>=0?"pos":"neg")+'">'+(edge>=0?"+":"")+edge.toFixed(1)+' pts</b></div>'+
     '</div><div class="verdict '+cls+'"><b>'+act.n+' after '+n+' x '+($("btCond").selectedOptions[0].textContent.toLowerCase())+': </b>'+verdict+'</div>';
 }
+
+/* toasts */
+function toast(msg,type){
+  const host=$("toastHost");if(!host)return
+  const m=String(msg);
+  const bad=type==="bad"||/[❌⛔]/.test(m)||/error|failed|invalid|must|not enough|cannot/i.test(m);
+  const good=type==="good"||/[✅✓]/.test(m);
+  const el=document.createElement("div");
+  el.className="toast "+(bad?"bad":good?"good":"");
+  const ic=document.createElement("span");ic.className="ti";ic.textContent=bad?"!":good?"✓":"i";
+  const tx=document.createElement("div");tx.textContent=m.replace(/^[❌✅⚠️\s]+/,"");
+  el.append(ic,tx);host.appendChild(el);
+  setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),240)},bad?6000:4000);
+}
+/* money */
+function money(n,signed){
+  n=Number(n)||0;
+  const a=Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  return (signed&&n>0?"+":n<0?"-":"")+"$"+a;
+}
+/* sparkline */
+function drawSpark(){
+  const c=$("spark");if(!c)return;
+  const tx=(typeof sess!=="undefined"&&sess.tx)||[];
+  const pts=tx.map(r=>Number(r.p)||0).reverse();
+  let run=0;const cum=pts.map(p=>run+=p);
+  const dpr=window.devicePixelRatio||1,W=c.clientWidth||320,H=52;
+  c.width=W*dpr;c.height=H*dpr;
+  const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  if(cum.length<2){g.fillStyle="#5b6b7d";g.font="11px Inter,system-ui,sans-serif";g.fillText("No closed trades this session",8,H/2+4);return}
+  const mn=Math.min(0,...cum),mx=Math.max(0,...cum),rg=(mx-mn)||1;
+  const X=i=>4+(W-8)*i/(cum.length-1),Y=v=>H-6-(H-12)*((v-mn)/rg);
+  g.strokeStyle="#26323f";g.lineWidth=1;g.beginPath();g.moveTo(4,Y(0));g.lineTo(W-4,Y(0));g.stroke();
+  const up=cum[cum.length-1]>=0;
+  const grd=g.createLinearGradient(0,0,0,H);
+  grd.addColorStop(0,up?"#22c55e55":"#ef444455");grd.addColorStop(1,"transparent");
+  g.beginPath();g.moveTo(X(0),H);cum.forEach((v,i)=>g.lineTo(X(i),Y(v)));g.lineTo(X(cum.length-1),H);g.closePath();g.fillStyle=grd;g.fill();
+  g.beginPath();cum.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));
+  g.strokeStyle=up?"#4ade80":"#f87171";g.lineWidth=2;g.stroke();
+  const lx=X(cum.length-1),ly=Y(cum[cum.length-1]);g.beginPath();g.arc(lx,ly,3,0,7);g.fillStyle=up?"#4ade80":"#f87171";g.fill();
+}
+/* first run guide */
+function maybeGuide(){
+  if(localStorage.getItem("th-guide")==="1")return;
+  if(!document.body.classList.contains("in"))return;
+  $("guide").classList.remove("hid");
+}
+function closeGuide(){localStorage.setItem("th-guide","1");$("guide").classList.add("hid")}
+/* tile icons */
+const TIC={
+  manual:'<path d="M3 17l5-5 4 3 7-8"/><path d="M3 21h18"/>',
+  free:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  analysis:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/><path d="M11 8v6M8 11h6"/>',
+  gate:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+  builder:'<path d="M4 8h7V4H4zM13 20h7v-4h-7zM13 4v7h7M4 13v7h7"/>',
+  bulk:'<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/>',
+  premium:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/>',
+  quick:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+  auto:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  signal:'<circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 16.2a6 6 0 000-8.4M4.9 4.9a10 10 0 000 14.2M19.1 19.1a10 10 0 000-14.2"/>'
+};
+function paintIcons(){
+  document.querySelectorAll("#p-dash .tiles button").forEach(b=>{
+    if(b.querySelector(".tile-ic"))return;
+    const oc=b.getAttribute("onclick")||"";
+    const key=Object.keys(TIC).find(k=>oc.includes("'"+k+"'"));
+    if(!key)return;
+    const sp=document.createElement("span");sp.className="tile-ic";
+    sp.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+TIC[key]+'</svg>';
+    b.prepend(sp);
+  });
+}
 </script>
+<div id="toastHost" class="toast-host" aria-live="polite"></div>
+<div id="guide" class="guide hid" role="dialog" aria-modal="true" aria-labelledby="guideT">
+  <div class="guide-card">
+    <span class="guide-tag">Getting started</span>
+    <h3 id="guideT">Three steps to your first trade</h3>
+    <div class="guide-steps">
+      <div><em>1</em><div><b>Connect Deriv</b><span>Use your Deriv login or an API token. Start on the Demo account.</span></div></div>
+      <div><em>2</em><div><b>Pick a market</b><span>Choose a Volatility index and your stake in Trade settings.</span></div></div>
+      <div><em>3</em><div><b>Open a tool</b><span>Manual Trader to learn, Free Bots or Auto Trader to automate.</span></div></div>
+    </div>
+    <p class="sub" style="margin:0 0 12px">Synthetic markets are random. Signals describe the past, never the next tick.</p>
+    <button class="go" onclick="closeGuide()">Got it, let's trade</button>
+  </div>
+</div>
+<script>document.addEventListener("DOMContentLoaded",()=>{paintIcons();setTimeout(()=>{if(document.body.classList.contains("in"))maybeGuide()},900)});</script>
 </body>
 </html>
