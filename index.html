@@ -600,6 +600,42 @@ table{font-size:.84rem}
   .sub{font-size:.98rem}
   .tiles button{font-size:1.05rem}
 }
+
+/* ================= Desktop composition: structured wide layout ================= */
+@media(min-width:1200px){
+  body{max-width:1400px;padding:24px 36px 64px}
+  .card{padding:24px 26px;margin-bottom:18px}
+  /* settings and text tools stay readable instead of spanning the monitor */
+  .pg:not(#p-dash):not(#p-manual):not(#p-analysis),#setCard{max-width:980px;margin-left:auto;margin-right:auto}
+  #resCard{max-width:980px}
+
+  /* dashboard: two columns */
+  #p-dash{display:grid;grid-template-columns:1.08fr 1fr;gap:22px 30px;align-items:start}
+  #p-dash .dash-head{grid-column:1/-1;margin-bottom:2px}
+  #p-dash .stats{grid-column:1;grid-row:2}
+  #p-dash .risk-mini{grid-column:1;grid-row:3;max-width:none;margin:0}
+  #p-dash #connNote{grid-column:1;grid-row:4;margin:0}
+  #p-dash .sec-h{grid-column:2;grid-row:2;margin:0 0 2px}
+  #p-dash .tiles{grid-column:2;grid-row:3}
+  #p-dash details.more-tools{grid-column:2;grid-row:4;margin-top:0}
+  #p-dash .tiles button{min-height:82px}
+
+  /* analysis: circles left, deep-dive panels right */
+  #p-analysis{display:grid;grid-template-columns:1.02fr 1fr;gap:20px 30px;align-items:start}
+  #p-analysis>h2,#p-analysis>.chips,#p-analysis>.row,#p-analysis>.sub,#anScan{grid-column:1/-1}
+  #p-analysis>.chips{margin-bottom:0}
+  #anCirc{grid-column:1;grid-row:auto}
+  #p-analysis details.an-panel{grid-column:2}
+  #p-analysis details.an-panel:first-of-type{grid-row:6;border-top:0;padding-top:0;margin-top:0}
+  #p-analysis details.an-panel:first-of-type .blk-sum{padding-top:0}
+  #p-analysis details.an-panel:last-of-type{grid-row:7;margin-top:0}
+}
+@media(min-width:1600px){
+  body{max-width:1520px;padding:28px 44px 72px}
+  #p-dash{gap:26px 40px}
+  #p-analysis{gap:24px 40px}
+  .pg:not(#p-dash):not(#p-manual):not(#p-analysis),#setCard,#resCard{max-width:1040px}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
