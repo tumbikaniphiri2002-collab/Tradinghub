@@ -636,6 +636,48 @@ table{font-size:.84rem}
   #p-analysis{gap:24px 40px}
   .pg:not(#p-dash):not(#p-manual):not(#p-analysis),#setCard,#resCard{max-width:1040px}
 }
+
+/* ================= Dashboard tile colour ================= */
+#p-dash .tiles button{
+  --tint:#3b82f6;
+  position:relative;overflow:hidden;text-align:left;padding-left:16px;
+  background:
+    radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--tint) 22%,transparent),transparent 62%),
+    linear-gradient(180deg,#141d28,#101822);
+  border:1px solid color-mix(in srgb,var(--tint) 34%,#26323f);
+  color:#eaf2fb;
+  box-shadow:0 1px 0 #ffffff10 inset,0 10px 24px -18px #000;
+}
+#p-dash .tiles button::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--tint),color-mix(in srgb,var(--tint) 35%,transparent));
+}
+#p-dash .tiles button small{color:#b9c7d8;opacity:.92}
+#p-dash .tiles button:hover{
+  border-color:color-mix(in srgb,var(--tint) 70%,#26323f);
+  box-shadow:0 1px 0 #ffffff1a inset,0 16px 34px -20px color-mix(in srgb,var(--tint) 60%,#000);
+  transform:translateY(-2px);
+}
+/* primary three: manual, free bots, analysis */
+#p-dash> .tiles button:nth-child(1){--tint:#3b82f6}
+#p-dash> .tiles button:nth-child(2){--tint:#22c55e}
+#p-dash> .tiles button:nth-child(3){--tint:#8b5cf6}
+/* all tools group */
+.more-tools .tiles button:nth-child(1){--tint:#14b8a6}
+.more-tools .tiles button:nth-child(2){--tint:#6366f1}
+.more-tools .tiles button:nth-child(3){--tint:#f59e0b}
+.more-tools .tiles button:nth-child(4){--tint:#f43f5e}
+.more-tools .tiles button:nth-child(5){--tint:#06b6d4}
+.more-tools .tiles button:nth-child(6){--tint:#10b981}
+.more-tools .tiles button:nth-child(7){--tint:#fb923c}
+html[data-theme="light"] #p-dash .tiles button{
+  background:
+    radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--tint) 16%,transparent),transparent 62%),
+    linear-gradient(180deg,#ffffff,#f7fafd);
+  border-color:color-mix(in srgb,var(--tint) 28%,#d8e0ea);color:#16202c;
+  box-shadow:0 1px 0 #fff inset,0 10px 22px -20px #0f1a28;
+}
+html[data-theme="light"] #p-dash .tiles button small{color:#5a6b7d}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
