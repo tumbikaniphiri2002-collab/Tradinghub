@@ -717,6 +717,26 @@ html[data-theme="light"] .spark-wrap{background:#f6f9fd;border-color:#d8e0ea}
 html[data-theme="light"] .guide-card{background:#fff;border-color:#d8e0ea}
 html[data-theme="light"] .guide-tag{background:#eaf1fb;border-color:#c7d9f2;color:#1d4ed8}
 @media(prefers-reduced-motion:reduce){.toast,.guide-card{animation:none}}
+
+/* alert log */
+.ov-log{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.ov-log-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.ov-log-h b{font-family:var(--font-head);font-size:.92rem;display:block}
+.ov-log-h span{font-size:.74rem;color:var(--ink-dim)}
+.ov-clear{width:auto;margin:0;padding:6px 12px;font-size:.76rem;background:#1b2430;color:#c8d6e6}
+.ov-sum{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--ink-dim);background:#0c1219;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ov-sum b{color:#e8f0f9;font-variant-numeric:tabular-nums}
+.ov-list{display:grid;gap:6px;margin-top:8px}
+.ov-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0c1219;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.ov-row b{display:block;font-size:.84rem}
+.ov-row span{font-size:.72rem;color:var(--ink-dim)}
+.ov-res{flex:none;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:99px}
+.ov-res.win{background:#123524;color:#86efac;border:1px solid #1f9d55}
+.ov-res.loss{background:#3a1414;color:#fca5a5;border:1px solid #b83a3a}
+.ov-res.wait{background:#1a2431;color:#9fb0c4;border:1px solid #2b3a4d}
+html[data-theme="light"] .ov-sum,html[data-theme="light"] .ov-row{background:#f6f9fd;border-color:#d8e0ea}
+html[data-theme="light"] .ov-res.wait{background:#eef3f9;color:#5a6b7d;border-color:#d8e0ea}
+html[data-theme="light"] .ov-clear{background:#eef3f9;color:#334155}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -848,6 +868,12 @@ html[data-theme="light"] .guide-tag{background:#eaf1fb;border-color:#c7d9f2;colo
   <button id="ovBtn" class="go" onclick="ovToggle()">Start watching all markets</button>
   <p class="sub" id="ovStat" style="margin:8px 0">Not watching.</p>
   <div class="tbl"><table><thead><tr><th>Market</th><th>3 / 4</th><th>6 / 7</th><th>Over 4</th><th>Under 6</th></tr></thead><tbody id="ovList"></tbody></table></div>
+<div class="ov-log" id="ovLogBox">
+  <div class="ov-log-h"><div><b>Alert log</b><span>Every alert is checked on the very next tick.</span></div><button class="ov-clear" onclick="ovLogClear()">Clear</button></div>
+  <div class="ov-sum" id="ovLogSum">No alerts yet. Start watching and each qualifying market or signal will be logged here with its result.</div>
+  <div id="ovLogList" class="ov-list"></div>
+  <p class="sub" style="margin:8px 0 0">Over 4 wins if the next digit is 5 to 9. Under 6 wins if the next digit is 0 to 5.</p>
+</div>
 </div></div>
 <div id="spM" class="modal hid"><div class="mbox mxb" style="width:100%"><b>Scanner Parameters</b><p class="sub" id="spInfo" style="margin:4px 0 8px"></p>
   <div class="row r2"><div><label>Stake</label><input id="spStake" type="number" step="0.5" min="0.35" value="0.5"></div><div><label>Martingale</label><input id="spMul" type="number" step="0.1" min="1.1" value="2"></div>
@@ -1634,7 +1660,7 @@ function ovCheck(D){
 }
 function ovTick(t){
   const s=t.symbol,D=ov.D[s];if(!D)return;
-  D.push(dig(t.quote,t.pip_size||2));if(D.length>1000)D.shift();
+  D.push(dig(t.quote,t.pip_size||2));if(D.length>1000)D.shift();ovLogResolve(s,D[D.length-1],D.length);
   const n=D.length,r=ovCheck(D),was=ov.q[s]||{};
   ov.q[s]={o:!!r&&r.o!==undefined,u:!!r&&r.u!==undefined};
   if(n<4)return;
@@ -1664,7 +1690,7 @@ function ovPing(s,k,r){
   const S=OVS[k];
   ovCard("ov-"+s+k,S.name+" market qualifies: "+MK[s],ovInfo(k,r)+" If you arm it, the site waits for "+S.sig+" and then places "+S.name+" automatically.",
     [["Arm "+S.name+" here","up",el=>ovArm(s,k,el)],["Dismiss","dn",el=>el.remove()]],120000);
-  ovBeep();ovNotify(S.name+" market qualifies: "+MK[s]);
+  ovBeep();ovNotify(S.name+" market qualifies: "+MK[s]);ovLogAdd(s,k,"qualify",r);
 }
 /* step 2: you confirm, it is armed on that one market and strategy */
 function ovArm(s,k,el){
@@ -1697,7 +1723,7 @@ function ovAlert(s,k,r,seq){
   const S=OVS[k];
   ovCard("ov-"+s+k,S.name+" signal: "+MK[s],"Ticks "+seq.join(", ")+" just landed. "+ovInfo(k,r),
     [["Confirm "+S.name,"up",el=>ovConfirm(s,k,el)],["Dismiss","dn",el=>el.remove()]],30000);
-  ovBeep();ovNotify(S.name+" signal: "+MK[s]);
+  ovBeep();ovNotify(S.name+" signal: "+MK[s]);ovLogAdd(s,k,"signal",r,seq);
 }
 function ovConfirm(s,k,el){
   const S=OVS[k],st=+$("ovStake").value,tk=Math.round(+$("ovTicks").value);
@@ -2718,6 +2744,41 @@ function paintIcons(){
     <button class="go" onclick="closeGuide()">Got it, let's trade</button>
   </div>
 </div>
-<script>document.addEventListener("DOMContentLoaded",()=>{paintIcons();setTimeout(()=>{if(document.body.classList.contains("in"))maybeGuide()},900)});</script>
+<script>document.addEventListener("DOMContentLoaded",()=>{paintIcons();setTimeout(()=>{if(document.body.classList.contains("in"))maybeGuide()},900)});
+/* ---------- alert log with next-tick outcome ---------- */
+var ovLog=[];
+function ovLogAdd(s,k,kind,r,seq){
+  const last=ovLog[0];
+  if(last&&last.s===s&&last.k===k&&last.kind===kind&&Date.now()-last.t<4000)return;
+  ovLog.unshift({s,k,kind,t:Date.now(),at:(ov.D&&ov.D[s])?ov.D[s].length:0,seq:seq||null,res:null});
+  if(ovLog.length>60)ovLog.pop();
+  ovLogRender();
+}
+function ovLogResolve(s,d,n){
+  let changed=false;
+  ovLog.forEach(e=>{
+    if(e.s!==s||e.res!==null||!e.at||n<=e.at)return;
+    e.res=d>4?"win":"loss";if(e.k==="u")e.res=d<6?"win":"loss";changed=true;
+  });
+  if(changed)ovLogRender();
+}
+function ovLogStats(){
+  const done=ovLog.filter(e=>e.res);const w=done.filter(e=>e.res==="win").length;
+  return{total:ovLog.length,done:done.length,w,rate:done.length?100*w/done.length:0};
+}
+function ovLogRender(){
+  const box=$("ovLogSum"),list=$("ovLogList");if(!box||!list)return;
+  const s=ovLogStats();
+  if(!ovLog.length){box.textContent="No alerts yet. Start watching and each qualifying market or signal will be logged here with its result.";list.innerHTML="";return}
+  const cls=s.done&&s.rate>=50?"pos":s.done?"neg":"";
+  box.innerHTML='<span>Alerts <b>'+s.total+'</b></span><span>Checked <b>'+s.done+'</b></span><span>Wins <b class="pos">'+s.w+'</b></span><span>Hit rate <b class="'+cls+'">'+(s.done?s.rate.toFixed(0)+"%":"--")+'</b></span>';
+  list.innerHTML=ovLog.slice(0,10).map(e=>{
+    const st=e.res?('<span class="ov-res '+e.res+'">'+(e.res==="win"?"Win":"Loss")+'</span>'):'<span class="ov-res wait">Waiting</span>';
+    const nm=e.k==="o"?"Over 4":"Under 6";
+    return '<div class="ov-row"><div><b>'+nm+'</b><span>'+MK[e.s]+' · '+(e.kind==="signal"?"signal "+(e.seq?e.seq.join(", "):""):"qualified")+' · '+new Date(e.t).toLocaleTimeString()+'</span></div>'+st+'</div>';
+  }).join("");
+}
+function ovLogClear(){ovLog=[];ovLogRender()}
+</script>
 </body>
 </html>
