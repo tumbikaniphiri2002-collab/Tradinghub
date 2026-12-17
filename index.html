@@ -1091,8 +1091,20 @@ html[data-theme="light"] .rv-sec li{color:#334155}
   </select></div>
   <div><label>Prediction</label><select id="btAct">
     <option value="even">Even</option><option value="odd">Odd</option>
-    <option value="o3">Over 3</option><option value="o4">Over 4</option>
-    <option value="u5">Under 5</option><option value="u6">Under 6</option>
+    <optgroup label="Over">
+      <option value="o0">Over 0</option><option value="o1">Over 1</option>
+      <option value="o2">Over 2</option><option value="o3">Over 3</option>
+      <option value="o4" selected>Over 4</option><option value="o5">Over 5</option>
+      <option value="o6">Over 6</option><option value="o7">Over 7</option>
+      <option value="o8">Over 8</option>
+    </optgroup>
+    <optgroup label="Under">
+      <option value="u1">Under 1</option><option value="u2">Under 2</option>
+      <option value="u3">Under 3</option><option value="u4">Under 4</option>
+      <option value="u5">Under 5</option><option value="u6">Under 6</option>
+      <option value="u7">Under 7</option><option value="u8">Under 8</option>
+      <option value="u9">Under 9</option>
+    </optgroup>
   </select></div>
 </div>
 <button class="bl" onclick="btRun()">Run backtest</button>
@@ -2677,7 +2689,9 @@ function updateRiskMini(){
 }
 
 const BTF={even:x=>x%2===0,odd:x=>x%2===1,low:x=>x<=3,r04:x=>x<=4,r05:x=>x<=5,r06:x=>x<=6,r07:x=>x<=7,high:x=>x>=6,r39:x=>x>=3,r49:x=>x>=4,r59:x=>x>=5};
-const BTA={even:{n:"Even",f:x=>x%2===0,e:50},odd:{n:"Odd",f:x=>x%2===1,e:50},o3:{n:"Over 3",f:x=>x>3,e:60},o4:{n:"Over 4",f:x=>x>4,e:50},u5:{n:"Under 5",f:x=>x<5,e:50},u6:{n:"Under 6",f:x=>x<6,e:60}};
+const BTA={even:{n:"Even",f:x=>x%2===0,e:50},odd:{n:"Odd",f:x=>x%2===1,e:50}};
+for(let k=0;k<=8;k++)BTA["o"+k]={n:"Over "+k,f:x=>x>k,e:(9-k)*10};
+for(let k=1;k<=9;k++)BTA["u"+k]={n:"Under "+k,f:x=>x<k,e:k*10};
 function renderExp(D){
   const tb=$("anExpBody");if(!tb||!D||!D.length)return;
   const n=D.length,c=Array(10).fill(0);D.forEach(d=>c[d]++);
