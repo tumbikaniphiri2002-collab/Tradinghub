@@ -754,6 +754,24 @@ html[data-theme="light"] .ov-clear{background:#eef3f9;color:#334155}
 html[data-theme="light"] .rv-sec{background:#f6f9fd;border-color:#d8e0ea}
 html[data-theme="light"] .rv-sec li{color:#334155}
 @media(min-width:1100px){.rv-sec li{font-size:.9rem}}
+
+/* AI tools */
+.lb-box{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#0c1219}
+.lb-box>summary{cursor:pointer;padding:13px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lb-box>summary::-webkit-details-marker{display:none}
+.lb-in{padding:0 14px 14px}
+.lb-out{margin-top:12px;font-size:.85rem;line-height:1.55;color:#c6d3e2}
+.lb-out table{width:100%;border-collapse:collapse;margin-top:6px}
+.lb-out td,.lb-out th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:.8rem}
+.lb-out ul{margin:6px 0;padding-left:18px}
+.lb-badge{font-size:.72rem;padding:3px 9px;border-radius:99px}
+.lb-badge.ok{background:#14532d;color:#86efac}.lb-badge.warn{background:#7f1d1d;color:#fecaca}
+.lb-v{padding:10px 12px;border-radius:10px;margin-bottom:8px;border:1px solid var(--line)}
+.lb-v.good{border-color:#1f9d55}.lb-v.bad{border-color:#b83a3a}.lb-v.flat{border-color:#8a7a2a}
+.lb-pill{position:fixed;left:12px;bottom:12px;z-index:60;background:#7f1d1d;color:#fff;padding:9px 13px;border-radius:99px;font-size:.8rem;cursor:pointer;box-shadow:0 4px 16px #0008;max-width:80vw}
+#lbNL{width:100%;margin-bottom:8px}
+html[data-theme="light"] .lb-box{background:#f6f9fd}
+html[data-theme="light"] .lb-out{color:#334155}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1242,6 +1260,54 @@ html[data-theme="light"] .rv-sec li{color:#334155}
 <div class="row r2"><button class="bl" onclick="dlJ()">Download CSV</button><button class="dn" onclick="clrJ()">Clear</button></div>
 <div style="overflow-x:auto"><table id="jT"></table></div></section>
 
+<section id="p-lab" class="card pg hid"><h2>AI Tools</h2>
+<p class="sub">Statistics and rule-based helpers that run on your device. They protect your balance and test your ideas. They do not predict digits, because Deriv's digits are random.</p>
+
+<details class="lb-box" open><summary>Risk guardian <span id="lbGBadge" class="lb-badge ok">OK</span></summary>
+<div class="lb-in">
+<div class="row r2"><div><label>Stop after N losses in a row</label><input type="number" id="lbCl" min="1" value="4"></div>
+<div><label>Daily loss limit ($)</label><input type="number" id="lbDl" min="1" value="20"></div></div>
+<div class="row r2"><div><label>Max trades in 10 minutes</label><input type="number" id="lbRate" min="1" value="30"></div>
+<div><label>Auto-stop the running bot</label><select id="lbAuto"><option value="1">On</option><option value="0">Off (warn only)</option></select></div></div>
+<button class="bl" onclick="lbGSave()">Save limits</button>
+<div id="lbGOut" class="lb-out"></div></div></details>
+
+<details class="lb-box"><summary>Smart stake sizing</summary><div class="lb-in">
+<div class="row r2"><div><label>Balance ($)</label><input type="number" id="lbBal" step="0.01"></div>
+<div><label>Max risk per losing run (%)</label><input type="number" id="lbRisk" value="2" min="0.1" step="0.1"></div></div>
+<div class="row r2"><div><label>Martingale</label><select id="lbMg"><option value="0">Off</option><option value="1">On</option></select></div>
+<div><label>Multiplier</label><input type="number" id="lbMul" value="2" min="1.1" step="0.1"></div></div>
+<div class="row r2"><div><label>Levels (including base)</label><input type="number" id="lbLv" value="3" min="1" max="10"></div><div></div></div>
+<button class="bl" onclick="lbStake()">Calculate</button>
+<div id="lbSOut" class="lb-out"></div></div></details>
+
+<details class="lb-box"><summary>Payout and expected value</summary><div class="lb-in">
+<div class="row r2"><div><label>Contract</label><select id="lbPC"></select></div>
+<div><label>Payout (profit % of stake)</label><input type="number" id="lbPP" value="95" step="0.1"></div></div>
+<div class="row r2"><button class="bl" onclick="lbEV()">Calculate</button><button class="bl" onclick="lbLive()">Get live payout</button></div>
+<div id="lbEOut" class="lb-out"></div></div></details>
+
+<details class="lb-box"><summary>Overfitting detector</summary><div class="lb-in">
+<p class="sub">Tests every Auto Trader trigger and action on your Analysis Tool ticks, then corrects for how many combinations were tried. Run an analysis first.</p>
+<button class="bl" onclick="lbOver()">Scan all rules</button>
+<div id="lbOOut" class="lb-out"></div></div></details>
+
+<details class="lb-box"><summary>Market health monitor</summary><div class="lb-in">
+<p class="sub">Checks the live market selected above: digit uniformity, repeats, and tick timing.</p>
+<button class="bl" onclick="lbHealth()">Check now</button>
+<div id="lbHOut" class="lb-out"></div></div></details>
+
+<details class="lb-box"><summary>Session coach</summary><div class="lb-in">
+<p class="sub">Reads trades recorded since this version was installed. Analysis stays on your device.</p>
+<button class="bl" onclick="lbCoach()">Review my trades</button>
+<div id="lbCOut" class="lb-out"></div></div></details>
+
+<details class="lb-box"><summary>Rule builder (plain English)</summary><div class="lb-in">
+<textarea id="lbNL" rows="3" placeholder="e.g. Trade Over 2 after 4 digits 0-3 in a row, stake $1, martingale x2 up to 3 levels, max stake $4, take profit $10, stop loss $20"></textarea>
+<button class="bl" onclick="lbParse()">Build rule</button>
+<div id="lbNOut" class="lb-out"></div></div></details>
+</section>
+<div id="lbPill" class="lb-pill hid" onclick="tab('lab')"></div>
 <section id="resCard">
   <div id="rsGrab" class="grab"><i></i><u></u></div>
   <div class="rs-tabs"><button id="rt-sum" class="on" onclick="rtab('sum');rsOpen()">Summary</button><button id="rt-tx" onclick="rtab('tx');rsOpen()">Transactions</button><button id="rt-log" onclick="rtab('log');rsOpen()">Journal</button><button class="rs-reset" onclick="resetStats()">Reset</button></div>
@@ -2849,6 +2915,178 @@ function ovLogRender(){
   }).join("");
 }
 function ovLogClear(){ovLog=[];ovLogRender()}
+</script>
+
+<script>
+(function(){
+const g=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const erf=x=>{const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
+const cdf=z=>.5*(1+erf(z/Math.SQRT2));
+const p2=z=>2*(1-cdf(Math.abs(z)));
+const mny=v=>(v<0?"-$":"$")+Math.abs(v).toFixed(2);
+let T=[];try{T=JSON.parse(localStorage.getItem("lbT")||"[]")}catch(e){}
+let G={cl:4,dl:20,rate:30,auto:1};try{Object.assign(G,JSON.parse(localStorage.getItem("lbG")||"{}"))}catch(e){}
+function probOf(k,b){b=parseInt(b);const n=Number.isFinite(b);
+  if(k==="DIGITOVER"&&n)return(9-b)/10;if(k==="DIGITUNDER"&&n)return b/10;
+  if(k==="DIGITMATCH")return .1;if(k==="DIGITDIFF")return .9;
+  if(k==="DIGITEVEN"||k==="DIGITODD"||k==="CALL"||k==="PUT")return .5;return null}
+function nm(k,b){return (k||"").replace("DIGIT","").toLowerCase().replace(/^./,c=>c.toUpperCase())+(b!==""&&b!=null&&k&&k.startsWith("DIGIT")&&!/EVEN|ODD/.test(k)?" "+b:"")}
+
+const oj=journal;
+journal=function(c,p){oj(c,p);try{T.unshift({t:Date.now(),k:c.contract_type||"",b:c.barrier!=null?String(c.barrier):"",m:c.underlying||c.underlying_symbol||"",s:+c.buy_price||0,p:+p});T=T.slice(0,500);localStorage.setItem("lbT",JSON.stringify(T));guard2()}catch(e){}};
+
+let tk={last:0,gaps:[]};
+const ot=onTick;
+onTick=function(t){const n=Date.now();if(t&&t.symbol===g("market").value){if(tk.last)tk.gaps.push(n-tk.last);tk.gaps=tk.gaps.slice(-200);tk.last=n}return ot(t)};
+
+/* risk guardian */
+let lastKey="";
+function guardCheck(){
+  const out=[],now=Date.now(),d0=new Date();d0.setHours(0,0,0,0);
+  let cl=0;for(const r of T){if(r.p<=0)cl++;else break}
+  const day=T.filter(r=>r.t>=d0.getTime()).reduce((a,r)=>a+r.p,0);
+  const rate=T.filter(r=>now-r.t<600000).length;
+  if(cl>=G.cl)out.push(cl+" losses in a row (limit "+G.cl+")");
+  if(day<=-G.dl)out.push("Daily loss "+mny(day)+" reached the "+mny(-G.dl)+" limit");
+  if(rate>G.rate)out.push(rate+" trades in 10 minutes (limit "+G.rate+")");
+  const botOn=typeof bot!=="undefined"&&bot;
+  if(!botOn&&T.length>1&&T[1].p<=0&&T[0].s>T[1].s*1.5)out.push("Stake raised "+mny(T[1].s)+" to "+mny(T[0].s)+" after a loss (chasing)");
+  return {out,cl,day,rate}
+}
+function guard2(){
+  const r=guardCheck(),key=r.out.join("|"),bad=r.out.length>0;
+  const b=g("lbGBadge");if(b){b.textContent=bad?"LIMIT HIT":"OK";b.className="lb-badge "+(bad?"warn":"ok")}
+  const pill=g("lbPill");pill.classList.toggle("hid",!bad);pill.textContent="Risk guardian: "+(r.out[0]||"");
+  const o=g("lbGOut");if(o)o.innerHTML='<ul><li>Losses in a row: <b>'+r.cl+'</b> / '+G.cl+'</li><li>Today\'s result: <b>'+mny(r.day)+'</b> (limit -'+mny(G.dl).replace("$","$")+')</li><li>Trades, last 10 min: <b>'+r.rate+'</b> / '+G.rate+'</li></ul>'+(bad?'<div class="lb-v bad">'+r.out.map(esc).join("<br>")+'</div>':'<div class="lb-v good">All limits are clear.</div>');
+  if(bad&&key!==lastKey){
+    toast("Risk guardian: "+r.out[0]);
+    if(+G.auto&&typeof bot!=="undefined"&&bot)stopBot("Risk guardian: "+r.out[0])
+  }
+  lastKey=key}
+window.lbGSave=()=>{G={cl:Math.max(1,+g("lbCl").value||4),dl:Math.max(1,+g("lbDl").value||20),rate:Math.max(1,+g("lbRate").value||30),auto:+g("lbAuto").value};localStorage.setItem("lbG",JSON.stringify(G));lastKey="";guard2();toast("Risk limits saved.")};
+setInterval(guard2,10000);
+
+/* stake sizing */
+window.lbStake=()=>{
+  const bal=+g("lbBal").value,risk=+g("lbRisk").value/100,mg=g("lbMg").value==="1",m=+g("lbMul").value,L=mg?Math.max(1,Math.round(+g("lbLv").value)):1;
+  if(!(bal>0)||!(risk>0)){g("lbSOut").textContent="Enter your balance and risk percentage.";return}
+  const lad=mg?(m>1?(Math.pow(m,L)-1)/(m-1):L):1,budget=bal*risk;
+  let base=Math.floor(budget/lad*100)/100;const low=base<.35;if(low)base=.35;
+  const top=mg?+(base*Math.pow(m,L-1)).toFixed(2):base,worst=+(base*lad).toFixed(2);
+  g("lbSOut").innerHTML='<div class="lb-v '+(low?"bad":"good")+'">Base stake <b>'+mny(base)+'</b><br>Highest stake in the ladder: '+mny(top)+'<br>Total lost if every level loses: '+mny(worst)+' ('+(100*worst/bal).toFixed(1)+'% of balance)<br>Suggested daily loss limit: '+mny(Math.max(1,Math.round(budget*3*100)/100))+'</div>'+(low?'<p>Your risk budget is below the $0.35 minimum stake. Use fewer levels, a lower multiplier, or a bigger balance.</p>':'')+
+   '<p>This controls how fast a bad run drains the account. It does not change your odds.</p><button class="bl" onclick="lbApply('+base+','+top+','+m+','+L+','+(mg?1:0)+','+Math.max(1,Math.round(budget*3))+')">Apply to stake and Auto Trader</button>'};
+window.lbApply=(base,top,m,L,mg,dl)=>{g("stake").value=base;if(mg){g("aMg").value="1";g("aMul").value=m;g("aLevels").value=L;g("aCap").value=Math.max(base,Math.ceil(top*100)/100)}else g("aMg").value="0";g("lbDl").value=dl;lbGSave();toast("Stake settings applied.")};
+
+/* payout and EV */
+const PC=g("lbPC");ACTS.filter(a=>a[0].startsWith("DIGIT")).forEach(a=>PC.add(new Option(a[1],a[0])));PC.value="DIGITOVER:4";
+window.lbEV=()=>{
+  const [k,b]=PC.value.split(":"),p=probOf(k,b),pay=+g("lbPP").value/100,st=+g("stake").value||1;
+  const ev=p*pay-(1-p),be=(1-p)/p*100;
+  g("lbEOut").innerHTML='<div class="lb-v '+(ev>=0?"good":"bad")+'">Win chance <b>'+(p*100).toFixed(0)+'%</b><br>Break-even payout: <b>'+be.toFixed(1)+'%</b><br>Expected result per trade: <b>'+mny(ev*st)+'</b> on a '+mny(st)+' stake ('+(ev*100).toFixed(1)+'% of stake)</div><p>'+(ev<0?'Over many trades you lose about '+(-ev*100).toFixed(1)+'% of everything staked. No entry rule changes that.':'A positive figure here would mean the payout is above fair odds, which is unusual. Re-check the payout you entered.')+'</p>'};
+window.lbLive=()=>{
+  const [k,b]=PC.value.split(":");g("lbEOut").textContent="Asking Deriv for a live quote...";
+  let w,done=false;const fail=()=>{if(!done){done=true;g("lbEOut").textContent="Could not fetch a live quote. Read the payout from the trade ticket and type it in.";try{w.close()}catch(e){}}};
+  try{w=new WebSocket("wss://ws.derivws.com/websockets/v3?app_id="+APP_ID)}catch(e){fail();return}
+  setTimeout(fail,7000);
+  w.onopen=()=>{const q={proposal:1,amount:1,basis:"stake",contract_type:k,currency:(g("hcur").textContent||"USD").trim()||"USD",duration:1,duration_unit:"t",underlying_symbol:g("market").value,symbol:g("market").value};if(b!==undefined)q.barrier=b;w.send(JSON.stringify(q))};
+  w.onmessage=e=>{const d=JSON.parse(e.data);if(d.proposal&&!done){done=true;const ask=+d.proposal.ask_price,po=+d.proposal.payout;g("lbPP").value=(100*(po-ask)/ask).toFixed(1);w.close();lbEV()}else if(d.error)fail()};
+  w.onerror=fail};
+
+/* overfitting detector */
+window.lbOver=()=>{
+  const D=(typeof an!=="undefined"&&an.D)||[];
+  if(D.length<300){g("lbOOut").innerHTML='<div class="lb-v flat">Run an analysis first. You need at least 300 ticks (you have '+D.length+').</div>';return}
+  const res=[];
+  for(const c in BTF)for(let n=1;n<=5;n++)for(const a in BTA){
+    let tr=0,w=0;for(let i=n-1;i<D.length-1;i++){let ok=true;for(let k=0;k<n;k++)if(!BTF[c](D[i-k])){ok=false;break}if(ok){tr++;if(BTA[a].f(D[i+1]))w++}}
+    if(tr<30)continue;const e=BTA[a].e/100,z=(w/tr-e)/Math.sqrt(e*(1-e)/tr);res.push({c,n,a,tr,r:100*w/tr,e:BTA[a].e,p:p2(z)})}
+  const N=res.length,raw=res.filter(r=>r.p<.05).length,surv=res.filter(r=>r.p*N<.05);
+  res.sort((x,y)=>x.p-y.p);
+  const rows=res.slice(0,5).map(r=>'<tr><td>'+r.n+' x '+r.c+' then '+BTA[r.a].n+'</td><td>'+r.tr+'</td><td>'+r.r.toFixed(1)+'% vs '+r.e+'%</td><td>'+r.p.toFixed(3)+'</td><td>'+Math.min(1,r.p*N).toFixed(2)+'</td></tr>').join("");
+  g("lbOOut").innerHTML='<div class="lb-v '+(surv.length?"good":"flat")+'">Tested <b>'+N+'</b> rule combinations on '+D.length+' ticks.<br>'+raw+' looked significant on their own (about '+Math.round(N*.05)+' are expected by pure chance).<br><b>'+surv.length+'</b> survive the correction for testing so many rules.</div><table><tr><th>Best rules</th><th>Trades</th><th>Win rate</th><th>p</th><th>Adjusted p</th></tr>'+rows+'</table><p>'+(surv.length?'A survivor on one sample can still be luck. Re-run it on fresh ticks before trusting it.':'Every apparent winner is consistent with noise. Treat these rules as timing filters, not as an edge.')+'</p>'};
+
+/* market health */
+window.lbHealth=()=>{
+  const D=digits.slice(),n=D.length;
+  if(n<200){g("lbHOut").innerHTML='<div class="lb-v flat">Only '+n+' ticks are loaded for this market. Wait for at least 200.</div>';return}
+  const c=Array(10).fill(0);D.forEach(x=>c[x]++);const ex=n/10,chi=c.reduce((a,v)=>a+(v-ex)*(v-ex)/ex,0);
+  const wh=(Math.pow(chi/9,1/3)-(1-2/81))/Math.sqrt(2/81),pc=1-cdf(wh);
+  let same=0;for(let i=1;i<n;i++)if(D[i]===D[i-1])same++;const sp=same/(n-1),sz=(sp-.1)/Math.sqrt(.09/(n-1));
+  let run=1,mr=1;for(let i=1;i<n;i++){run=D[i]===D[i-1]?run+1:1;mr=Math.max(mr,run)}
+  const ga=tk.gaps,avg=ga.length?ga.reduce((a,v)=>a+v,0)/ga.length/1000:0,mx=ga.length?Math.max(...ga)/1000:0,age=tk.last?(Date.now()-tk.last)/1000:null;
+  const stale=age===null||age>Math.max(10,avg*5);
+  const flags=[];if(pc<.01)flags.push("Digit counts look uneven (p "+pc.toFixed(3)+")");if(p2(sz)<.01)flags.push("Back-to-back repeats are unusual (p "+p2(sz).toFixed(3)+")");if(stale)flags.push("The tick feed looks stalled");
+  g("lbHOut").innerHTML='<div class="lb-v '+(flags.length?"bad":"good")+'"><b>'+esc(MK[g("market").value]||g("market").value)+'</b>: '+(flags.length?esc(flags.join("; ")):"consistent with a fair random feed")+'</div><ul><li>Digit spread: chi-square '+chi.toFixed(1)+' on '+n+' ticks, p '+pc.toFixed(3)+' (low is unusual)</li><li>Repeat rate: '+(sp*100).toFixed(1)+'% (expected 10%)</li><li>Longest same-digit run: '+mr+'</li><li>Tick gap: avg '+avg.toFixed(2)+'s, max '+mx.toFixed(1)+'s, last tick '+(age===null?"none seen":age.toFixed(1)+"s ago")+'</li></ul><p>A fair feed still trips a 1% test about 1 time in 100, so one flag is a prompt to re-check, not proof of a problem.</p>'};
+
+/* session coach */
+window.lbCoach=()=>{
+  if(T.length<5){g("lbCOut").innerHTML='<div class="lb-v flat">Only '+T.length+' trades recorded. Trade at least 5 so there is something to review.</div>';return}
+  const A=T.slice().reverse(),n=A.length,w=A.filter(r=>r.p>0).length,net=A.reduce((a,r)=>a+r.p,0),staked=A.reduce((a,r)=>a+r.s,0);
+  let ew=0,en=0;A.forEach(r=>{const p=probOf(r.k,r.b);if(p!==null){ew+=p;en++}});
+  let ms=0,cs=0,eq=0,pk=0,dd=0,chase=0;
+  A.forEach((r,i)=>{if(r.p<=0){cs++;ms=Math.max(ms,cs)}else cs=0;eq+=r.p;pk=Math.max(pk,eq);dd=Math.max(dd,pk-eq);if(i>0&&A[i-1].p<=0&&r.s>A[i-1].s*1.5)chase++});
+  const by={};A.forEach(r=>{const k=nm(r.k,r.b);(by[k]=by[k]||{n:0,p:0,w:0});by[k].n++;by[k].p+=r.p;if(r.p>0)by[k].w++});
+  const ks=Object.keys(by).filter(k=>by[k].n>=3).sort((a,b)=>by[a].p-by[b].p);
+  const L=[];
+  L.push("You made "+n+" trades: "+w+" wins ("+(100*w/n).toFixed(0)+"%), net "+mny(net)+" on "+mny(staked)+" staked.");
+  if(en>=5){const z=(w-ew)/Math.sqrt(ew*(1-ew/en)||1);L.push("Given the contracts you chose, about "+Math.round(ew)+" wins were expected by chance. You got "+w+", a gap of "+(w-ew).toFixed(1)+" that is "+(Math.abs(z)<2?"within normal luck.":(z>0?"unusually good luck, which tends to fade.":"unusually poor, so check your payouts and stakes.")))}
+  L.push("Longest losing streak: "+ms+". Deepest drop from a peak: "+mny(dd)+".");
+  if(chase)L.push("You raised your stake right after a loss "+chase+" time"+(chase>1?"s":"")+". Stake raises after losses are how small losses turn into large ones.");
+  if(ks.length>1)L.push("Weakest contract: "+ks[0]+" ("+mny(by[ks[0]].p)+" over "+by[ks[0]].n+" trades). Strongest: "+ks[ks.length-1]+" ("+mny(by[ks[ks.length-1]].p)+"). With samples this small the gap is mostly luck.");
+  const span=(A[n-1].t-A[0].t)/60000;if(span>1)L.push("Pace: "+(n/span).toFixed(1)+" trades per minute. Faster pace means more total exposure to the payout cost.");
+  if(staked>0&&net<0)L.push("Your loss equals "+(100*-net/staked).toFixed(1)+"% of everything staked, which is the cost of the payout margin in action.");
+  g("lbCOut").innerHTML='<ul>'+L.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'};
+
+/* plain-English rule builder */
+const W={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+window.lbParse=()=>{
+  let t=g("lbNL").value.toLowerCase().replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g,m=>W[m]);
+  const o={},notes=[],bad=[];
+  let m;
+  const body=t.split(/\b(?:after|when|if)\b/)[0]+" ";
+  if(m=(body+t).match(/\b(over|under|matches|match|differs|differ)\s*(\d)/)){const ty={over:"DIGITOVER",under:"DIGITUNDER",matches:"DIGITMATCH",match:"DIGITMATCH",differs:"DIGITDIFF",differ:"DIGITDIFF"}[m[1]];o.act=ty+":"+m[2];
+    if(ty==="DIGITOVER"&&+m[2]>8)bad.push("Over "+m[2]+" is not available (use Over 0 to 8)");if(ty==="DIGITUNDER"&&+m[2]<1)bad.push("Under 0 is not available (use Under 1 to 9)")}
+  else if(/\beven\b/.test(body))o.act="DIGITEVEN";else if(/\bodd\b/.test(body))o.act="DIGITODD";
+  else if(/\b(rise|call)\b/.test(body))o.act="CALL";else if(/\b(fall|put)\b/.test(body))o.act="PUT";
+  if(!o.act)bad.push("No action found. Say what to trade, such as Over 2, Under 6, Even or Odd");
+  const cond=t.match(/(?:after|when|if)\s+(?:the\s+)?(?:last\s+)?(\d+)?\s*(?:ticks?|digits?)?\s*(?:are|is|of|from)?\s*(.*)/);
+  if(cond){const n=cond[1]?Math.min(10,Math.max(1,+cond[1])):3;o.n=n;const c=cond[2]||"";let r;
+    if(/\beven\b/.test(c))o.cond="even";else if(/\bodd\b/.test(c))o.cond="odd";
+    else if(/\b(rising|up|rise)\b/.test(c))o.cond="up";else if(/\b(falling|down|fall)\b/.test(c))o.cond="dn";
+    else if(r=c.match(/(\d)\s*(?:-|to|through)\s*(\d)/)){const k=r[1]+"-"+r[2],M={"0-3":"low","0-4":"r04","0-5":"r05","0-6":"r06","0-7":"r07","6-9":"high","3-9":"r39","4-9":"r49","5-9":"r59"};if(M[k])o.cond=M[k];else bad.push("The digit range "+k+" is not an Auto Trader option. Available: 0-3, 0-4, 0-5, 0-6, 0-7, 6-9, 3-9, 4-9, 5-9")}
+    else if(/\blow\b/.test(c))o.cond="low";else if(/\bhigh\b/.test(c))o.cond="high";
+    else bad.push("Could not read the trigger. Try 'after 3 even digits' or 'after 4 digits 0-3 in a row'")}
+  else{o.n=1;o.cond=null;notes.push("No trigger given, so Auto Trader fields keep their current trigger.")}
+  if(m=t.match(/(?:stake|\$)\s*\$?(\d+(?:\.\d+)?)/))o.stake=+m[1];
+  if(m=t.match(/martingale\s*(?:x|\*|of)?\s*(\d+(?:\.\d+)?)?/)){o.mg=1;if(m[1]&&+m[1]>1)o.mul=+m[1]}
+  if(m=t.match(/(\d+)\s*levels?/))o.lv=Math.min(10,Math.max(1,+m[1]));
+  if(m=t.match(/max(?:imum)?\s*stake\s*\$?(\d+(?:\.\d+)?)/))o.cap=+m[1];
+  if(m=t.match(/take\s*profit\s*\$?(\d+(?:\.\d+)?)/))o.tp=+m[1];
+  if(m=t.match(/stop\s*loss\s*\$?(\d+(?:\.\d+)?)/))o.sl=+m[1];
+  if(m=t.match(/stop\s*after\s*(\d+)\s*(?:losses|loss)/))o.cl=+m[1];
+  const out=g("lbNOut");
+  if(bad.length){out.innerHTML='<div class="lb-v bad">'+bad.map(esc).join("<br>")+'</div>';return}
+  window.lbRule=o;
+  const an2=ACTS.find(a=>a[0]===o.act);
+  const parts=["Trade <b>"+esc(an2?an2[1]:o.act)+"</b>"];if(o.cond)parts.push("when the last <b>"+o.n+"</b> are <b>"+o.cond+"</b>");
+  if(o.stake)parts.push("stake "+mny(o.stake));if(o.mg)parts.push("martingale x"+(o.mul||g("aMul").value)+(o.lv?", "+o.lv+" levels":""));if(o.cap)parts.push("max stake "+mny(o.cap));if(o.tp)parts.push("take profit "+mny(o.tp));if(o.sl)parts.push("stop loss "+mny(o.sl));if(o.cl)parts.push("guardian stops after "+o.cl+" losses");
+  const btOk=o.cond&&o.cond!=="up"&&o.cond!=="dn"&&BTA[({DIGITOVER:"o",DIGITUNDER:"u"}[o.act.split(":")[0]]||"")+(o.act.split(":")[1]||"")]||o.act==="DIGITEVEN"||o.act==="DIGITODD";
+  out.innerHTML='<div class="lb-v good">'+parts.join(", ")+'.</div><div class="row r2"><button class="bl" onclick="lbFill()">Fill Auto Trader</button>'+(btOk?'<button class="bl" onclick="lbBT()">Backtest it</button>':'')+'</div><p>Filling the form never starts the bot. You still press Start yourself.</p>'+(notes.length?'<p>'+notes.map(esc).join(" ")+'</p>':'')};
+window.lbFill=()=>{const o=window.lbRule;if(!o)return;
+  if(o.cond){g("aN").value=o.n;g("aCond").value=o.cond}g("aAct").value=o.act;
+  if(o.stake)g("stake").value=o.stake;if(o.tp)g("tp").value=o.tp;if(o.sl)g("sl").value=o.sl;
+  if(o.mg){g("aMg").value="1";if(o.mul)g("aMul").value=o.mul;if(o.lv)g("aLevels").value=o.lv;if(o.cap)g("aCap").value=o.cap}
+  if(o.cl){g("lbCl").value=o.cl;lbGSave()}
+  tab("auto");toast("Auto Trader filled. Review it, then start.")};
+window.lbBT=()=>{const o=window.lbRule;if(!o||!o.cond)return;const [ty,b]=o.act.split(":");
+  const key=ty==="DIGITEVEN"?"even":ty==="DIGITODD"?"odd":(ty==="DIGITOVER"?"o":"u")+b;
+  tab("analysis");g("btN").value=o.n;g("btCond").value=o.cond;g("btAct").value=key;btRun()};
+
+const _tab=tab;tab=function(n){_tab(n);if(n==="lab"){g("lbBal").value=g("lbBal").value||(parseFloat(g("hbal").textContent)||"");g("lbCl").value=G.cl;g("lbDl").value=G.dl;g("lbRate").value=G.rate;g("lbAuto").value=G.auto;guard2()}};
+TABS.push(["lab","AI Tools"]);g("nav").innerHTML=TABS.map(t=>'<button id="n-'+t[0]+'" onclick="tab(\''+t[0]+'\')">'+t[1]+'</button>').join("");
+guard2();
+})();
 </script>
 </body>
 </html>
