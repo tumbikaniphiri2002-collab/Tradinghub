@@ -1268,6 +1268,8 @@ html[data-theme="light"] .set-in{background:#f6f9fd}
 
 <section id="p-lab" class="card pg hid"><h2>AI Tools</h2>
 <p class="sub">Statistics and rule-based helpers that run on your device. They protect your balance and test your ideas. They do not predict digits, because Deriv's digits are random.</p>
+<button class="bl" onclick="lbReset()" style="margin-bottom:8px">Reset AI Tools</button>
+
 
 <details class="lb-box" open><summary>Risk guardian <span id="lbGBadge" class="lb-badge ok">OK</span></summary>
 <div class="lb-in">
@@ -1275,7 +1277,7 @@ html[data-theme="light"] .set-in{background:#f6f9fd}
 <div><label>Daily loss limit ($)</label><input type="number" id="lbDl" min="1" value="20"></div></div>
 <div class="row r2"><div><label>Max trades in 10 minutes</label><input type="number" id="lbRate" min="1" value="30"></div>
 <div><label>Auto-stop the running bot</label><select id="lbAuto"><option value="1">On</option><option value="0">Off (warn only)</option></select></div></div>
-<button class="bl" onclick="lbGSave()">Save limits</button>
+<div class="row r2"><button class="bl" onclick="lbGSave()">Save limits</button><button class="bl" onclick="lbGDef()">Reset limits to default</button></div>
 <div id="lbGOut" class="lb-out"></div></div></details>
 
 <details class="lb-box"><summary>Smart stake sizing</summary><div class="lb-in">
@@ -2970,6 +2972,7 @@ function guard2(){
     if(+G.auto&&typeof bot!=="undefined"&&bot)stopBot("Risk guardian: "+r.out[0])
   }
   lastKey=key}
+window.lbGDef=()=>{g("lbCl").value=4;g("lbDl").value=20;g("lbRate").value=30;g("lbAuto").value=1;lbGSave()};
 window.lbGSave=()=>{G={cl:Math.max(1,+g("lbCl").value||4),dl:Math.max(1,+g("lbDl").value||20),rate:Math.max(1,+g("lbRate").value||30),auto:+g("lbAuto").value};localStorage.setItem("lbG",JSON.stringify(G));lastKey="";guard2();toast("Risk limits saved.")};
 setInterval(guard2,10000);
 
@@ -3192,6 +3195,10 @@ fb();renderList("premList",BOTS.filter(b=>b.prem));
 home();
 const cur=TABS.find(t=>!g("p-"+t[0]).classList.contains("hid"));tab(cur?cur[0]:"dash");
 })();
+</script>
+<script>
+window.lbReset=()=>{if(!confirm("Reset AI Tools? This clears recorded trades for the coach and guardian, and restores the default risk limits."))return;
+localStorage.removeItem("lbT");localStorage.removeItem("lbG");location.reload()};
 </script>
 </body>
 </html>
