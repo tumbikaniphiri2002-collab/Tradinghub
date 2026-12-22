@@ -772,6 +772,12 @@ html[data-theme="light"] .rv-sec li{color:#334155}
 #lbNL{width:100%;margin-bottom:8px}
 html[data-theme="light"] .lb-box{background:#f6f9fd}
 html[data-theme="light"] .lb-out{color:#334155}
+
+.set-in{margin:10px 0!important;background:#0c1219;border:1px solid var(--line)}
+.set-in h2{font-size:.95rem!important}
+.bslot{margin-top:10px}
+.bslot .set-in{margin:10px 0 0!important}
+html[data-theme="light"] .set-in{background:#f6f9fd}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -3086,6 +3092,105 @@ window.lbBT=()=>{const o=window.lbRule;if(!o||!o.cond)return;const [ty,b]=o.act.
 const _tab=tab;tab=function(n){_tab(n);if(n==="lab"){g("lbBal").value=g("lbBal").value||(parseFloat(g("hbal").textContent)||"");g("lbCl").value=G.cl;g("lbDl").value=G.dl;g("lbRate").value=G.rate;g("lbAuto").value=G.auto;guard2()}};
 TABS.push(["lab","AI Tools"]);g("nav").innerHTML=TABS.map(t=>'<button id="n-'+t[0]+'" onclick="tab(\''+t[0]+'\')">'+t[1]+'</button>').join("");
 guard2();
+})();
+</script>
+
+<script>
+(function(){
+const g=id=>document.getElementById(id);
+const ot=trig;
+trig=function(b){
+  if(b.t!=="smw")return ot(b);
+  const S=bot.smw||(bot.smw={tn:0,tl:0,cl:0,tick:0,until:0});S.tick++;
+  const tn=bot.tn||0,tl=bot.tl||0;
+  if(tn>S.tn){if(tl>S.tl){S.cl++;S.until=S.tick+b.cool}else S.cl=0;S.tn=tn;S.tl=tl}
+  if(b.maxCl&&S.cl>=b.maxCl){stopBot("Smart Switcher stopped after "+S.cl+" losses in a row");return null}
+  if(S.tick<S.until)return null;
+  const D=digits.slice(-b.k);if(D.length<b.k)return null;
+  if(D.every(x=>x<=4))return{type:"DIGITOVER",barrier:"4"};
+  if(D.every(x=>x>=5))return{type:"DIGITUNDER",barrier:"5"};
+  return null};
+window.startSwitcher=()=>{
+  const k=Math.max(1,Math.min(10,Math.round(+g("smK").value)||3)),cool=Math.max(0,Math.min(20,Math.round(+g("smCool").value)||0)),maxCl=Math.max(0,Math.round(+g("smMax").value)||0);
+  const base=+g("stake").value,mg=g("smMg").value==="1",config={n:1,stake:base,mg};
+  if(mg){const mul=+g("smMul").value,levels=+g("smLv").value,cap=+g("smCap").value;
+    if(!(mul>1)){toast("Martingale multiplier must be greater than 1.");return}
+    if(!(Number.isInteger(levels)&&levels>=1&&levels<=10)){toast("Martingale levels must be between 1 and 10.");return}
+    if(!(cap>=base)){toast("Maximum stake must be at least your base stake.");return}
+    Object.assign(config,{mul,levels,cap,level:1})}
+  launch({t:"smw",k,cool,maxCl},"Smart Switcher",config)};
+function status(){
+  const el=g("smNow");if(!el||el.offsetParent===null)return;
+  const k=Math.max(1,Math.min(10,Math.round(+g("smK").value)||3)),D=digits.slice(-k);
+  const sig=D.length<k?"Collecting ticks":D.every(x=>x<=4)?"All "+k+" are 0-4: next trade is Over 4":D.every(x=>x>=5)?"All "+k+" are 5-9: next trade is Under 5":"Mixed: no trade";
+  el.innerHTML="Last "+k+" digits: <b>"+D.join(" ")+"</b><br>"+sig}
+setInterval(status,500);
+g("setCard").insertAdjacentHTML("beforebegin",`<div id="smwCfg" class="hid"><div id="smNow" class="lb-v flat">Collecting ticks</div>
+<p class="sub">If the last N digits are all 0-4, it trades <b>Over 4</b>. If all are 5-9, it trades <b>Under 5</b>. Otherwise it waits.</p>
+<div class="row r2"><div><label>Digits in a row (N)</label><input type="number" id="smK" value="3" min="1" max="10"></div>
+<div><label>Wait ticks after a loss</label><input type="number" id="smCool" value="0" min="0" max="20"></div></div>
+<div class="row r2"><div><label>Stop after N losses in a row (0 = off)</label><input type="number" id="smMax" value="4" min="0"></div><div></div></div>
+<div class="row r2"><div><label>Martingale</label><select id="smMg"><option value="1">On</option><option value="0">Off</option></select></div>
+<div><label>Multiplier</label><input type="number" id="smMul" value="2" min="1.1" step="0.1"></div></div>
+<div class="row r2"><div><label>Max levels</label><input type="number" id="smLv" value="3" min="1" max="10"></div>
+<div><label>Maximum stake ($)</label><input type="number" id="smCap" value="10" min="0.35" step="0.01"></div></div>
+<p class="sub warn">Both sides win about 50% whatever the last digits were. A loss at the final martingale level stops the bot.</p></div>`);
+BOTS.push({id:18,name:"Smart Digit Switcher (Over 4 / Under 5)",t:"smw",d:"Last N digits all 0-4 trades Over 4. All 5-9 trades Under 5. Mixed digits wait. Includes martingale, a wait after losses and a loss-streak stop."});
+
+})();
+</script>
+
+<script>
+(function(){
+const g=id=>document.getElementById(id);
+const card=g("setCard");
+card.querySelector("h2").textContent="Trade settings";
+card.insertAdjacentHTML("beforebegin",'<div id="setHold"></div>');
+const hold=g("setHold");
+card.classList.add("set-in");
+card.querySelectorAll(".row").forEach(r=>r.style.gridTemplateColumns="repeat(auto-fit,minmax(110px,1fr))");
+const rowOf=id=>g(id).parentElement,fileRow=card.querySelector("button.bl").parentElement;
+function fields(o){
+  rowOf("market")===null;
+  g("market").previousElementSibling.style.display=g("market").style.display=o.mk===false?"none":"";
+  card.querySelector(".price").style.display=o.mk===false?"none":"";
+  rowOf("stake").style.display=o.stake===false?"none":"";
+  rowOf("count").style.display=o.count?"":"none";
+  rowOf("ticks").style.display=o.ticks===false?"none":"";
+  rowOf("tp").parentElement.style.display=o.tpsl?"":"none";
+  fileRow.style.display=o.file?"":"none";
+  rowOf("stake").parentElement.style.display=(o.stake===false&&!o.count&&o.ticks===false)?"none":""}
+const PAGE={builder:{count:0,tpsl:1,file:1},bulk:{count:1,tpsl:0},quick:{tpsl:1},auto:{tpsl:1},signal:{count:1,tpsl:1},chart:{stake:false,ticks:false,tpsl:0}};
+function home(){hold.appendChild(card);card.classList.add("hid")}
+const ot=tab;
+tab=function(n){
+  ot(n);
+  if(PAGE[n]){const h=g("p-"+n).querySelector("h2");h.insertAdjacentElement("afterend",card);fields(PAGE[n]);card.classList.remove("hid")}
+  else{home()}
+  if(n==="free"||n==="premium")closeCfg()};
+/* per-bot settings in Free/Premium lists */
+let openId=null;
+function closeCfg(){openId=null;home();const c=g("smwCfg");if(c){c.classList.add("hid");g("setHold").appendChild(c)}document.querySelectorAll(".bot .bslot").forEach(e=>e.classList.add("hid"));document.querySelectorAll(".bot .bgo").forEach(e=>e.classList.add("hid"));document.querySelectorAll(".bot .bset").forEach(e=>e.textContent="Set up")}
+window.openBotCfg=id=>{
+  if(openId===id){closeCfg();return}
+  closeCfg();openId=id;
+  const b=BOTS.find(x=>x.id===id),el=g("bot-"+id),slot=el.querySelector(".bslot");
+  slot.classList.remove("hid");
+  if(b.t==="smw"){const c=g("smwCfg");c.classList.remove("hid");slot.appendChild(c)}
+  slot.appendChild(card);fields({count:!!b.burst,tpsl:1});card.classList.remove("hid");
+  slot.appendChild(card);
+  el.querySelector(".bgo").classList.remove("hid");el.querySelector(".bset").textContent="Close"};
+renderList=function(id,arr){
+  closeCfg();
+  g(id).innerHTML=arr.map(b=>`<div class="bot" id="bot-${b.id}"><b>${b.name}${b.sn?'<span class="tag">SNIPER</span>':''}${b.prem?'<span class="tag" style="background:#c084fc">PREMIUM</span>':''}${b.t==="smw"?'<span class="tag">NEW</span>':''}</b><p class="sub" style="margin:0">${b.d}</p><p class="sub" style="margin:2px 0 0">${b.burst?"Fires a burst of trades per signal":"One trade per signal, waits for the result"}</p><div class="bslot hid"></div><div class="row r2" style="margin-top:8px"><button class="bl bset" onclick="openBotCfg(${b.id})">Set up</button><button class="up bgo hid" data-w="bot" data-t="Starting…" onclick="startBot(${b.id})">Start bot</button></div></div>`).join("")};
+const sb=startBot;
+startBot=function(id){if(id===18){if(bot){toast("A bot is already running. Stop it first.");return}startSwitcher();return}sb(id)};
+fb=function(){
+  const q=(g("botSearch").value||"").toLowerCase(),rf=b=>b.t==="mom"||b.t==="rev"||b.rf;
+  renderList("botList",BOTS.filter(b=>!b.prem&&(chip==="all"||(chip==="sn"&&b.sn)||(chip==="dg"&&!rf(b))||(chip==="rf"&&rf(b))||(chip==="sw"&&(b.t==="sw"||b.t==="smw")))&&(b.name+" "+b.d).toLowerCase().includes(q)))};
+fb();renderList("premList",BOTS.filter(b=>b.prem));
+home();
+const cur=TABS.find(t=>!g("p-"+t[0]).classList.contains("hid"));tab(cur?cur[0]:"dash");
 })();
 </script>
 </body>
